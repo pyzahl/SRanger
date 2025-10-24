@@ -1,0 +1,11 @@
+[Desktop Entry]
+Title=DSP loadusb
+Name=DSP (re)start
+Name[de]=DSP (neu)start
+Comment=SRanger DSP start/reboot
+Comment[de]=SRanger DSP start/reboot
+Exec=/usr/local/bin/srboot-gxsm.sh
+Icon=launcher-program.png
+Terminal=1
+Type=Application
+Categories=Application

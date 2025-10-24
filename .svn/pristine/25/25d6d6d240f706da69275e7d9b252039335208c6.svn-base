@@ -1,0 +1,92 @@
+%/* Signal Ranger USB linux driver Documentation
+% * 
+% * Copyright (C) 2003 Percy Zahl
+% *
+% * Authors: Percy Zahl <zahl@users.sf.net>
+% * WWW Home: http://sranger.sf.net
+% *
+% * This program is free software; you can redistribute it and/or modify
+% * it under the terms of the GNU General Public License as published by
+% * the Free Software Foundation; either version 2 of the License, or
+% * (at your option) any later version.
+% *
+% * This program is distributed in the hope that it will be useful,
+% * but WITHOUT ANY WARRANTY; without even the implied warranty of
+% * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% * GNU General Public License for more details.
+% *
+% * You should have received a copy of the GNU General Public License
+% * along with this program; if not, write to the Free Software
+% * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
+% */
+
+%\documentclass[twoside,12pt]{book}
+\documentclass[twoside,headsepline,bibtotoc,idxtotoc]{scrbook}
+
+\usepackage{wasysym}
+\usepackage{makeidx}          % Indexerstellung
+\usepackage{mypdf}            % Setup PDF Features
+
+\usepackage[latin1]{inputenc}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{amstext}
+
+% macro definitions
+\input{sranger-macros}
+
+
+\title{The \SR\ Linux Documentation Project}
+\author{
+  \includegraphics[width=2in]{SignalRanger-penguin}\\[5mm]
+  by Percy Zahl
+}
+
+\begin{document}
+
+\maketitle
+
+% \include{sranger-preface}
+
+\tableofcontents
+
+%
+% Introduction
+%
+\include{sranger-intro}
+
+
+%
+% Part one - the core functionality
+%
+\part{\SR\ and Linux}
+
+\include{sranger-module}
+\include{sranger-example}
+
+\part{Utilities}
+
+\include{sranger-loadusb}
+
+%
+% switch to appendix
+%
+\appendix
+
+%
+% Demos and other DSP Applications
+%
+\part{Appendix}
+\include{sranger-messages}
+\include{sranger-Gxsm}
+
+\include{sranger-gpl}
+\include{sranger-about}
+\include{sranger-comments}
+
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "sranger-main"
+%%% End: 

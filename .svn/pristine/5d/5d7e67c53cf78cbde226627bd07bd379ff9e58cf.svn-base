@@ -1,0 +1,36 @@
+<html>
+<head>
+   <title>SR</title>
+   <script language="javascript">       <!--
+       if (document.images)    {
+          Image1          = new Image();
+          Image1.src      = "SR2PBG4.jpeg";
+       }       //-->   
+   </script>
+</head>
+
+<body bgcolor="#333333" text="#dddddd" link="#95ddff" vlink="#aaaaaa">
+<!-- Please note that the comments in ALL CAPS are the places where igal
+     inserts the appropriate file names.  You may move them around (or
+     remove them) to customize your slides at will.  To see how this
+     works just compare the template file with a generated slide. -->
+
+<font face="verdana,sans-serif">
+<p align="center">
+<a href="index.php?content=gallery">Index</a>&nbsp; &nbsp; &nbsp;
+<a href="7.html">&lt;&lt; Prev</a>&nbsp; &nbsp;
+<a href="2.html">Next &gt;&gt;</a>
+
+<p><center><table bgcolor="#ffffff" cellspacing=0 cellpadding=4>
+<tr><td align=center valign=middle>
+<img src="SR.png" width=401 height=232  border=0>
+</td></tr></table><p>SR.png&nbsp;&nbsp;&nbsp;(1/7)</center>
+
+<p align="center">
+<a href="index.php?content=gallery">Index</a>&nbsp; &nbsp; &nbsp;
+<a href="7.html">&lt;&lt; Prev</a>&nbsp; &nbsp;
+<a href="2.html">Next &gt;&gt;</a>
+</font>
+
+</body>
+</html>

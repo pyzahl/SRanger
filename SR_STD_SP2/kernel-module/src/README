@@ -1,0 +1,44 @@
+20040808
+
+Manual "Signal Ranger SP2 and STD" kernel module installation/usage HOWTO
+======================================================================
+
+all new:
+2.6.X Kernel hacking Version -- seams working now with multiple openings as well as with 2.4.x :-)
+fixed/ported some mising (new in 2.6.x) "kdev" handling....
+
+To build you need to run this from command line "$$" (replace the kernel source
+paths below to match your version! And make sure you are using the same gcc-3.3
+(or such) as used for kernel compilation!):
+
+$$ make -C /usr/src/linux-2.6.12 SUBDIRS=$PWD modules
+
+To install it:
+
+$$ make -C /usr/src/linux-2.6.12 SUBDIRS=$PWD modules_install
+
+To load it:
+
+$$ insmod usb-sranger.ko
+
+For some reason you need to fix permission after loading, the device will
+occurr automatically after insmod! Also check kernel messages "dmesg" in
+case of troubles.
+
+$$ chmod a+rw /dev/sranger0
+ 
+Enjoy.
+
+
+Notes for non-devfs users:
+---------------------------------------------------------------------
+Check out the current assigned USB/Minor number using "dmesg", 
+you will find a line like this:
+
+/home/pzahl/SRanger/modules-2.6.x/usb-sranger.c: sranger_probe - USB
+SignalRanger STD device now attached to sranger0
+
+here, sranger0 means, minor = 0 (USB major is 180) so you need to have the
+/dev/sranger0 created liek this:
+
+mknod -m 666 /dev/sranger0 c 180 0

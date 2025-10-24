@@ -1,0 +1,189 @@
+%/* Signal Langer USB linux driver Documentation
+% * 
+% * Copyright (C) 2003 Percy Zahl
+% *
+% * Authors: Percy Zahl <zahl@users.sf.net>
+% * WWW Home: http://sranger.sf.net
+% *
+% * Authors: Percy Zahl <zahl@users.sf.net>
+% * additional features: Andreas Klust <klust@users.sf.net>
+% * WWW Home: http://gxsm.sf.net
+% *
+% * This program is free software; you can redistribute it and/or modify
+% * it under the terms of the GNU General Public License as published by
+% * the Free Software Foundation; either version 2 of the License, or
+% * (at your option) any later version.
+% *
+% * This program is distributed in the hope that it will be useful,
+% * but WITHOUT ANY WARRANTY; without even the implied warranty of
+% * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% * GNU General Public License for more details.
+% *
+% * You should have received a copy of the GNU General Public License
+% * along with this program; if not, write to the Free Software
+% * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
+% */
+
+% the name of the thing:
+\def\SR{Signal Ranger}
+\def\SRx{\SR \ }
+
+% define if you want Screenshots
+\newif\ifScreenshots
+\Screenshotstrue
+%\Screenshotsfalse
+
+%
+% define fonts for filenames, menu names, etc.
+%
+% filennames, commands at the CLI
+\newcommand{\filename}{\texttt}
+% menuentrys and buttons
+\newcommand{\menuentry}{\textsf}
+
+% I like to have it more detailed... and add these here:
+\def\SRMenu#1{\emph{main menu/#1}}     % menupaths from main
+\def\SRPref#1#2{\emph{Preferences Dialog, Folder #1/#2}}     % Preferences location
+\def\SRToolbar#1{\emph{toolbar/#1}}  % toolbarbutton
+\def\SRPopup#1#2{\emph{#1 popup window #2}}  % window, menupath
+\def\SREntry#1#2{\emph{#1 entry #2}}  % window, entryname
+\def\SRRadio#1#2{\emph{#1 radio button #2}}  % window, radio
+\def\SRButton#1#2{\emph{#1 button #2}} % window, button
+\def\SRMouse#1#2{\emph{mouse button #1 on #2 window}}  % mouse button #2 click in window #1
+\def\SRFile#1{\texttt{#1}}     % path/filename formatting
+\def\SRTT#1{\texttt{#1}}     % fixed width
+
+\def\SRExec#1{``#1''}
+
+
+\def\SRBeginDsc{
+ \begin{tabbing}
+}
+
+\def\SRDef#1{
+\textsf{Definition:}\\
+\hspace{3ex} \= #1\\}
+
+\def\SRArgBegin#1#2{
+\textsf{Arguments:}\\
+ \hspace{3ex} \= {\bf #1}: \= #2\\
+}
+\def\SRArgBeginTabSet#1#2{
+\textsf{Arguments:}\\
+ \hspace{3ex} \= {\bf #1}: \= #2\kill
+}
+\def\SRConstBegin#1#2{
+\textsf{Defines:}\\
+ \hspace{3ex} \= {\bf #1}: \= #2\\
+}
+\def\SRConstBeginTabSet#1#2{
+\textsf{Defines:}\\
+ \hspace{3ex} \= {\bf #1}: \= #2\kill
+}
+\def\SRErrorBegin#1#2{
+\textsf{Errors:}\\
+ \hspace{3ex} \= {\bf #1}: \= #2\\
+}
+\def\SRErrorBeginTabSet#1#2{
+\textsf{Errors:}\\
+ \hspace{3ex} \= {\bf #1}: \= #2\kill
+}
+\def\SRReturnBegin#1#2{
+\textsf{Return Value (type #1):}\\
+ \hspace{3ex} \= {\bf #1}: \= #2\\
+}
+\def\SRReturnBeginTabSet#1#2{
+\textsf{Return Value (type #1):}\\
+ \hspace{3ex} \= {\bf #2}: \= \ \kill
+}
+\def\SRDscItem#1#2{ \> {\bf #1}: \> #2\\}
+\def\SRDscItemfff#1{ \> \hspace{3ex} #1\\}
+\def\SRDscItemff#1{ \> \> #1\\}
+\def\SRDscItemf#1{ \> #1\\}
+
+\def\SREndDsc{
+ \end{tabbing}
+}
+
+\def\SRExample#1{
+\textsf{Example:}\\
+\parbox{3ex}{\ }#1\\
+}
+\def\SRExamples#1{
+\textsf{Examples:}\\
+\parbox{3ex}{\ }#1\\
+}
+\def\SRExampff#1{
+\parbox{3ex}{\ }#1\\
+}
+\def\SRExampffff#1{
+\parbox{6ex}{\ }#1\\
+}
+
+\def\SREmail#1{\sf{#1}}     % Email
+
+\def\SREmph#1{\emph{#1}}
+%\def\SRWebLink#1{{\bf http://#1}}
+\def\SRWebLink#1{\href{http://#1}{\bf http://#1}}
+\def\SRWebLinkText#1#2{\href{http://#1}{\sl #2}}
+
+%\def\SRHint#1{\parbox{0.2in}{\ }\\ \marginpar{\textsf{Hint: }}\textsf{#1}}
+%\def\SRNote#1{\parbox{0.2in}{\ }\\ \marginpar{\emph{Note: }}\emph{#1}}
+
+\def\SRHint#1{\parbox{0.2in}{\ }\\ \marginpar{\textsf{\Large\smiley}}\textsf{#1}}
+\def\SRNote#1{\parbox{0.2in}{\ }\\ \marginpar{\emph{\Large\eighthnote\twonotes}}\emph{#1}}
+
+\def\SRNA{-- not yet available --}
+
+\def\SRKey#1{\fbox{\texttt{#1}}}
+
+\def\SRManHint#1{\SRHint{Get Unix/Linux help about #1: \SRExec{man 2 #1}}}
+
+%
+% macros for graphics:
+%
+\def\figfull#1{\includegraphics[width=130mm]{#1}}
+\def\fighalf#1{\includegraphics[width=65mm]{#1}}
+
+\ifScreenshots
+  \def\SRScreenShot#1#2{
+    \begin{figure}[hbt]
+      \center \includegraphics[scale=0.66]{#1}
+      \caption{#2}
+      \label{fig:#1}
+    \end{figure}
+    \def\SRClearpage{\clearpage}
+  }
+\else
+%  \def\SRScreenShot#1#2{
+%    \begin{figure}[hbt]
+%      \center \fbox{{\it Screenshots omitted in this version.}}
+%      \caption{#2}
+%      \label{fig:#1}
+%    \end{figure}
+%  }
+% or just nothing:
+  \def\SRScreenShot#1#2{}
+  \def\SRClearpage{}
+\fi
+
+
+\def\SRGraphic#1#2#3{
+  \begin{figure}[hbt]
+    \center \includegraphics[scale=#2]{#1}
+    \caption{#3}
+    \label{fig:#1}
+  \end{figure}
+}
+
+% some general macros:
+
+\def\gg#1{"`#1"'}
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "sranger-main"
+%%% End: 
+

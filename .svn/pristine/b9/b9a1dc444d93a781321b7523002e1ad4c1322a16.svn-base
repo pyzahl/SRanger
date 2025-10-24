@@ -1,0 +1,399 @@
+<?xml version="1.0"?>
+<strategy
+   version="6"
+   host="windows"
+   name="FB_thx"
+   full_path="\\\\Charon\\pzahl\\SRanger\\TiCC-project-files\\DolbyThx\\FB_thx.str"
+   dont_expand_iterators="1"
+>
+
+   <!-- CHANGE  vectors  OF  vectors.obj\.vectors  TO  TRUE -->
+   <instr
+      dont_undo="1"
+      op="48"
+      s0="All Input Files\\FB_thx\\vectors.obj\\.vectors"
+      u1="1"
+   />
+
+   <!-- CHANGE  entry  OF  rts.lib\boot.obj\.text\_c_int00  TO  TRUE -->
+   <instr
+      dont_undo="1"
+      op="1d"
+      s0="All Input Files\\FB_thx\\rts.lib\\boot.obj\\.text\\_c_int00"
+      u1="1"
+   />
+
+   <!-- ALIGN  run address of filter.obj\buffer_mem_align_11  TO  an address with 11 0's in the LSBs -->
+   <instr
+      op="2f"
+      s0="All Input Files\\FB_thx\\filter.obj\\buffer_mem_align_11"
+      u2="7ff"
+   />
+
+   <!-- ALIGN  run address of filter.obj\buffer_mem_align_11  TO  an address with 11 0's in the LSBs -->
+   <instr
+      op="2f"
+      s0="All Input Files\\FB_thx\\filter.obj\\buffer_mem_align_11"
+      u2="7ff"
+   />
+
+   <!-- CHANGE  alloc_kind  OF  run_view\program_memory\DARAM1  TO  struct -->
+   <instr
+      op="23"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      u1="a"
+   />
+
+   <!-- CHANGE  auto initialization  OF  SignalRanger  TO  ROM_auto_init -->
+   <instr
+      op="4a"
+      s0="Memory Maps\\SignalRanger"
+      u1="1"
+   />
+
+   <!-- CHANGE  stack  size OF  SignalRanger  TO  0100h -->
+   <instr
+      op="4c"
+      s0="Memory Maps\\SignalRanger"
+      s1="stack"
+      u3="100"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\vectors  WITH  name=.vectors, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\vectors"
+      s1=".vectors"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  vectors.obj\.vectors  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\vectors\.vectors  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\vectors.obj\\.vectors"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\vectors\\.vectors"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.bss:4, data_kind=variables  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".bss:4"
+      u2="4"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  FB_thx.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.bss:4  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\FB_thx.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.bss:4"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.text, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".text"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  dataprocess.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\dataprocess.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- MOVE  AICDriver.lib\aicdriver.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\AICDriver.lib\\aicdriver.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- MOVE  FB_thx.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\FB_thx.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- MOVE  filter.obj\bass2_filter  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\filter.obj\\bass2_filter"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- MOVE  rts.lib\exit.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\rts.lib\\exit.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- MOVE  rts.lib\boot.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\rts.lib\\boot.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- MOVE  rts.lib\_lock.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\rts.lib\\_lock.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- MOVE  .cinit  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM  AT  end -->
+   <instr
+      op="2"
+      s0="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed\\.cinit"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=bass_filter, data_kind=constants  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1="bass_filter"
+      u2="2"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  filter.obj\bass_filter  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\bass_filter  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\filter.obj\\bass_filter"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\bass_filter"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.bss:2, data_kind=variables  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".bss:2"
+      u2="4"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  AICDriver.lib\aicdriver.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.bss:2  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\AICDriver.lib\\aicdriver.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.bss:2"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.bss:5, data_kind=variables  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".bss:5"
+      u2="4"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  FB_Driver.lib\fb_driver.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.bss:5  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\FB_Driver.lib\\fb_driver.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.bss:5"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.bss, data_kind=variables  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".bss"
+      u2="4"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  rts.lib\exit.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.bss  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\rts.lib\\exit.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.bss"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.bss:3, data_kind=variables  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".bss:3"
+      u2="4"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  rts.lib\_lock.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.bss:3  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\rts.lib\\_lock.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.bss:3"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- MOVE  .stack  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM1  AT  beginning -->
+   <instr
+      op="2"
+      s0="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed\\.stack"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="1"
+   />
+
+   <!-- CHANGE  max_size  OF  run_view\program_memory\DARAM1\.stack  TO  0100h -->
+   <instr
+      force_allocate="1"
+      op="18"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.stack"
+      u1="100"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM1  WITH  name=.text, data_kind=code  AFTER  run_view\program_memory\DARAM1\.stack -->
+   <instr
+      force_allocate="1"
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s1=".text"
+      u2="1"
+      u3="8"
+      u5="1"
+      s6="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.stack"
+   />
+
+   <!-- MOVE  FB_Driver.lib\fb_driver.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM1\.text  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\FB_Driver.lib\\fb_driver.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.text"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM1  WITH  name=subbuffer2_mem, data_kind=variables  AFTER  run_view\program_memory\DARAM1\.text -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s1="subbuffer2_mem"
+      u2="4"
+      u3="8"
+      u5="1"
+      s6="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.text"
+   />
+
+   <!-- MOVE  filter.obj\subbuffer2_mem  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM1\subbuffer2_mem  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\filter.obj\\subbuffer2_mem"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\subbuffer2_mem"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM1  WITH  name=dmabuf, data_kind=constants  AFTER  run_view\program_memory\DARAM1\subbuffer2_mem -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s1="dmabuf"
+      u2="2"
+      u3="8"
+      u5="1"
+      s6="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\subbuffer2_mem"
+   />
+
+   <!-- MOVE  AICDriver.lib\aicdriver.obj\dmabuf  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM1\dmabuf  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\AICDriver.lib\\aicdriver.obj\\dmabuf"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\dmabuf"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM1  WITH  name=.bss, data_kind=variables  AFTER  run_view\program_memory\DARAM1\dmabuf -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s1=".bss"
+      u2="4"
+      u3="8"
+      u5="1"
+      s6="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\dmabuf"
+   />
+
+   <!-- MOVE  dataprocess.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM1\.bss  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\dataprocess.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.bss"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM1  WITH  name=buffer_mem_align_11, data_kind=variables  AFTER  run_view\program_memory\DARAM1\.bss -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s1="buffer_mem_align_11"
+      u2="4"
+      u3="8"
+      u5="1"
+      s6="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.bss"
+   />
+
+   <!-- MOVE  filter.obj\buffer_mem_align_11  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM1\buffer_mem_align_11  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_thx\\filter.obj\\buffer_mem_align_11"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\buffer_mem_align_11"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- END  FB_thx -->
+   <instr
+      op="0"
+   />
+</strategy>

@@ -1,0 +1,6 @@
+### copy this file to /etc/udev/rules.d/49-sranger_mk23.rules
+### for udev to set permissions automatically
+
+# SignalRanger dev permissions
+KERNEL=="sranger_mk2_[0-4]", MODE="0666"
+

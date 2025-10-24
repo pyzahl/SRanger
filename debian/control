@@ -1,0 +1,24 @@
+Source: sranger
+Section: science
+Priority: optional
+Maintainer: Thorsten Wagner <stm@users.sf.net>
+Build-Depends: debhelper (>= 9.0.0), libgtkdatabox-0.9.1-1-dev, autotools-dev, gnome-common, libglib2.0-dev, libgnomeui-dev, libgtk2.0-dev,  libgtkglext1-dev, xsltproc, libncurses5-dev, libgtk-3-dev, python2.7-dev
+Standards-Version: 3.8.1
+Homepage: http://sranger.sf.net
+
+Package: sranger
+Architecture: any
+Depends:  ${shlibs:Depends}, ${misc:Depends}, libglib2.0-0, libgnomeui-0, libgnomeui-common, libgtk2.0-0, libgtk2.0-bin, libgtk2.0-common, python-gtk2,  libgtk-3-0, libgtk-3-bin, libgtk-3-common, libgtkdatabox-0.9.1-1, libncurses5, ncurses-base, ncurses-bin,  gnome-icon-theme, python, xdg-utils, python-numpy, bash, sed, gxsm
+Suggests: sranger-modules-mk23, sranger-modules-std
+Description: SRanger support files
+ This package provides the binaries for the sranger boards.
+ Please install also the packages gxsm and 
+ sranger-modules-xxx-dkms (xxx = STD or MK23) The package 
+ supports the following hardware from softdb 
+ (wwww.softdb.com): SR-STD/SP2/MK2/SR-MK3/SR-MK3Pro.
+ .
+ More details on http://gxsm.sf.net and 
+ http://sranger.sf.net or in 
+ J. Vac. Sci. Technol. B 28, C4E39 (2010) 
+ (doi:10.1116/1.3374719) 
+

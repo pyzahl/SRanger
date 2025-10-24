@@ -1,0 +1,20 @@
+Source: sranger-modules-mk23-dkms
+Section: science
+Priority: extra
+Maintainer: Thorsten Wagner <stm@users.sf.net>
+Build-Depends: debhelper (>= 13), dkms
+Standards-Version: 3.9.7
+Homepage: http://sranger.sf.net
+Vcs-Svn: svn://svn.code.sf.net/p/sranger/svn/trunk
+Vcs-Browser: http://sourceforge.net/p/sranger/svn/HEAD/tree/trunk
+
+Package: sranger-modules-mk23-dkms
+Architecture: all
+Depends: ${misc:Depends}, dkms
+Suggests: gxsm
+Replaces: modules-mk2
+Description: kernel module for SR-MK2/MK3/MK3Pro.
+ This package provides the sranger-modules-mk23 kernel modules. The kernel 
+ modul will provide a driver for the SignalRanger MK2, MK3 and MK3Pro boards
+ from softdb (www.softdb.com)
+

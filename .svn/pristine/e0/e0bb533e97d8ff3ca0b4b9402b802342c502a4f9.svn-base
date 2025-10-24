@@ -1,0 +1,261 @@
+******************************************************************************
+         TMS320C54x COFF Linker Unix v4.1.1                    
+******************************************************************************
+>> Linked Thu Dec 10 11:19:25 2009
+
+OUTPUT FILE NAME:   <BK_main.out>
+ENTRY POINT SYMBOL: "_c_int00"  address: 00000c74
+
+
+MEMORY CONFIGURATION
+
+                  name            origin    length      used    attr    fill
+         ----------------------  --------  ---------  --------  ----  --------
+PAGE  0: RESERVED                00000000   00000080  00000000  R   
+         vectors                 00000080   00000080  00000078  RW X
+         RESERVED_2              00000100   00000200  00000000  R   
+         DARAM                   00000300   00000d00  00000a3e  RW X
+         MailBox                 00001000   00000023  00000000  RW  
+         DARAM1                  00001023   000017dd  0000032c  RW X
+         Expansion               00004000   0000c000  00000000  RW X
+
+PAGE  1: regs                    00000000   0000005f  00000000  RW  
+         scratch                 00000060   00000020  00000000  RW  
+         DARAM2                  00002800   00001600  0000135e  RW X
+         STACK                   00003e00   00000200  00000200  RW X
+         MagicData               00004000   00000020  00000000  RW  
+         External_RAM            00004020   0000ffe0  00000000  RW  
+
+PAGE  2: peripheral              00000000   00010000  00000000  RW  
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.vectors   0    00000080    00000078     
+                  00000080    00000078     vectors.obj (.vectors)
+
+.pinit     0    00000300    00000000     UNINITIALIZED
+
+.text1     0    00000300    00000513     
+                  00000300    000003d0     dataprocess.obj (.text)
+                  000006d0    0000001b     dataprocess.obj (.bss) [fill = 0]
+                  000006eb    00000011     dataprocess.obj (.cinit)
+                  000006fc    000000ef     BK_statemaschine.obj (.text)
+                  000007eb    00000001     --HOLE-- [fill = 0]
+                  000007ec    00000008     BK_statemaschine.obj (.bss) [fill = 0]
+                  000007f4    00000014     BK_statemaschine.obj (.cinit)
+                  00000808    0000000b     BK_statemaschine.obj (.switch)
+
+.text      0    00000813    0000051b     
+                  00000813    00000038     BK_CR_CounterSupport.obj (.text)
+                  0000084b    000000b4     BK_main.obj (.text)
+                  000008ff    00000054     BK_CR_puls.obj (.text)
+                  00000953    00000321     AICDriver.lib : aicdriver.obj (.text)
+                  00000c74    0000004a     rts500.lib : boot.obj (.text)
+                  00000cbe    00000052                : exit.obj (.text)
+                  00000d10    00000007                : _lock.obj (.text)
+                  00000d17    00000017                : args_main.obj (.text)
+
+dmabuf     0    00000d2e    00000010     
+                  00000d2e    00000010     AICDriver.lib : aicdriver.obj (dmabuf)
+
+.cinit     0    00001023    0000032c     
+                  00001023    0000031c     BK_main.obj (.cinit)
+                  0000133f    00000009     rts500.lib : exit.obj (.cinit)
+                  00001348    00000006                : _lock.obj (.cinit)
+                  0000134e    00000001     --HOLE-- [fill = 0]
+
+.const     1    00002800    00000000     UNINITIALIZED
+
+.data      1    00002800    00000000     UNINITIALIZED
+
+.bss       1    00002800    0000135e     UNINITIALIZED
+                  00002800    00001300     BK_main.obj (.bss)
+                  00003b00    00000039     AICDriver.lib : aicdriver.obj (.bss)
+                  00003b39    00000023     rts500.lib : exit.obj (.bss)
+                  00003b5c    00000002                : _lock.obj (.bss)
+
+.stack     1    00003e00    00000200     UNINITIALIZED
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address    name
+--------   ----
+00002800   .bss
+00002800   .data
+00000813   .text
+00000d0d   C$$EXIT
+00000d2e   CH1
+00000d32   CH2
+00000d36   CH3
+00000d3a   CH4
+00000a73   ISRDMA
+000007ed   _AIC_stop_mode
+00002adc   _CR_generic_io
+00002acf   _CR_out_pulse
+000006e1   _IdleTimeTmp
+00000200   __STACK_SIZE
+ffffffff   ___binit__
+00002800   ___bss__
+ffffffff   ___c_args__
+00001023   ___cinit__
+00002800   ___data__
+00002800   ___edata__
+00003b5e   ___end__
+00000d2e   ___etext__
+ffffffff   ___pinit__
+00000813   ___text__
+00000d17   __args_main
+00003b5a   __cleanup_ptr
+00003b5b   __dtors_ptr
+00000001   __lflags
+00003b5c   __lock
+00000d10   __nop
+00000d11   __register_lock
+00000d14   __register_unlock
+00003b5d   __unlock
+00000d0d   _abort
+00003b08   _aicreg
+00002824   _analog
+00000ceb   _atexit
+00002abc   _autoapp
+000006e0   _blcklen
+00000c74   _c_int00
+00000846   _close_counter
+00002af0   _datafifo
+00000300   _dataprocess
+00002821   _dfm_fuzzymix
+000006fc   _dsp_idle_loop
+00000845   _dummy
+00000cbe   _exit
+0000281c   _external
+00002810   _feedback
+000006e4   _feedback_hold
+00000943   _init_CR_out_pulse
+00003b29   _iobuf
+0000084b   _main
+000006d0   _memb
+000006e7   _mout6_bias
+000006e8   _mout_orig
+00002a2c   _move
+000006e5   _pipi
+00002a9a   _probe
+00003af6   _probe_datafifo
+00000813   _restart_counter
+00000909   _run_CR_out_pulse
+00002a40   _scan
+00002a78   _scan_event_trigger
+000006e6   _scnt
+000007ec   _setpoint_old
+0000083d   _setup_counter
+000007ee   _sleepcount
+00000953   _start_aic
+00002800   _state
+000008ff   _stop_CR_out_pulse
+00000a6d   _stop_aic
+000006e2   _tmpsum
+0000081b   _update_count
+000007ef   _wheel
+000007f2   _wheel_dt
+000007f0   _wheel_round_i
+ffffffff   binit
+00001023   cinit
+00002800   edata
+00003b5e   end
+00000d2e   etext
+ffffffff   pinit
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address    name
+--------   ----
+00000001   __lflags
+00000200   __STACK_SIZE
+00000300   _dataprocess
+000006d0   _memb
+000006e0   _blcklen
+000006e1   _IdleTimeTmp
+000006e2   _tmpsum
+000006e4   _feedback_hold
+000006e5   _pipi
+000006e6   _scnt
+000006e7   _mout6_bias
+000006e8   _mout_orig
+000006fc   _dsp_idle_loop
+000007ec   _setpoint_old
+000007ed   _AIC_stop_mode
+000007ee   _sleepcount
+000007ef   _wheel
+000007f0   _wheel_round_i
+000007f2   _wheel_dt
+00000813   ___text__
+00000813   .text
+00000813   _restart_counter
+0000081b   _update_count
+0000083d   _setup_counter
+00000845   _dummy
+00000846   _close_counter
+0000084b   _main
+000008ff   _stop_CR_out_pulse
+00000909   _run_CR_out_pulse
+00000943   _init_CR_out_pulse
+00000953   _start_aic
+00000a6d   _stop_aic
+00000a73   ISRDMA
+00000c74   _c_int00
+00000cbe   _exit
+00000ceb   _atexit
+00000d0d   _abort
+00000d0d   C$$EXIT
+00000d10   __nop
+00000d11   __register_lock
+00000d14   __register_unlock
+00000d17   __args_main
+00000d2e   etext
+00000d2e   CH1
+00000d2e   ___etext__
+00000d32   CH2
+00000d36   CH3
+00000d3a   CH4
+00001023   ___cinit__
+00001023   cinit
+00002800   ___bss__
+00002800   .bss
+00002800   .data
+00002800   ___edata__
+00002800   ___data__
+00002800   edata
+00002800   _state
+00002810   _feedback
+0000281c   _external
+00002821   _dfm_fuzzymix
+00002824   _analog
+00002a2c   _move
+00002a40   _scan
+00002a78   _scan_event_trigger
+00002a9a   _probe
+00002abc   _autoapp
+00002acf   _CR_out_pulse
+00002adc   _CR_generic_io
+00002af0   _datafifo
+00003af6   _probe_datafifo
+00003b08   _aicreg
+00003b29   _iobuf
+00003b5a   __cleanup_ptr
+00003b5b   __dtors_ptr
+00003b5c   __lock
+00003b5d   __unlock
+00003b5e   ___end__
+00003b5e   end
+ffffffff   pinit
+ffffffff   ___binit__
+ffffffff   ___pinit__
+ffffffff   binit
+ffffffff   ___c_args__
+
+[83 symbols]

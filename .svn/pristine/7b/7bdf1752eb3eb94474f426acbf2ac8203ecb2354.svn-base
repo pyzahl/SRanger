@@ -1,0 +1,51 @@
+%/* Signal Ranger USB linux driver Documentation
+% * 
+% * Copyright (C) 2003 Percy Zahl
+% *
+% * Authors: Percy Zahl <zahl@users.sf.net>
+% * WWW Home: http://sranger.sf.net
+% *
+% * This program is free software; you can redistribute it and/or modify
+% * it under the terms of the GNU General Public License as published by
+% * the Free Software Foundation; either version 2 of the License, or
+% * (at your option) any later version.
+% *
+% * This program is distributed in the hope that it will be useful,
+% * but WITHOUT ANY WARRANTY; without even the implied warranty of
+% * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% * GNU General Public License for more details.
+% *
+% * You should have received a copy of the GNU General Public License
+% * along with this program; if not, write to the Free Software
+% * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
+% */
+
+\chapter{Example module messages}
+\label{app:sr-msgs}
+Here is a typical logfile \SRFile{/var/log/messages} output:
+
+{\small\begin{verbatim}
+[insmod usb-sranger.o]
+usb.c: registered new driver sranger
+usb-sranger.c: USB SignalRanger SP2 Driver v0.1
+
+[attach/power on SRanger SP2 to USB bus]
+hub.c: new USB device 10:19.0-1, assigned address 18
+usb-sranger.c: sranger_probe - probing for B.Paillard Signal Ranger SP2 DSP card
+usb-sranger.c: sranger_probe - USB SignalRanger SP2 device now attached to sranger0
+usb-sranger.c: sranger_probe - USB Devive Information:
+usb-sranger.c: sranger_probe - Vendor :    0xa59
+usb-sranger.c: sranger_probe - Product:    0x103
+usb-sranger.c: sranger_probe - Device Ver: 1.21
+
+[disconnect/power off]
+usb.c: USB disconnect on device 10:19.0-1 address 18
+usb-sranger.c: USB SignalRanger #0 now disconnected
+
+\end{verbatim}}
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "sranger-main"
+%%% End: 

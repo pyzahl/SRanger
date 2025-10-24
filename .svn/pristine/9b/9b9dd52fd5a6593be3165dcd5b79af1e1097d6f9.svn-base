@@ -1,0 +1,51 @@
+If you want to hack on the GXSM project, it will make you life easier
+to have the following packages installed:
+
+	- GNU autoconf 2.13
+	- GNU automake 1.4
+	- GNU libtool 1.2d
+	- GNU gettext 10.35
+		Available in ftp://alpha.gnu.org/gnu
+
+
+These should be available by ftp from prep.ai.mit.edu or any of the
+fine GNU mirrors.  Beta software can be found at alpha.gnu.org.
+
+If you are accessing gxsm via CVS, then you will need to take several
+steps to get it to compile.  You can do all these steps at once
+by running:
+
+        user/Gxsm# ./autogen.sh
+
+Basically this does the following for you:
+
+        user/Gxsm# aclocal; automake; autoconf
+
+        The above commands create the "configure" script.  Now you
+        can run the configure script in user/Gxsm to create all
+        the Makefiles.
+
+Before running autogen.sh or configure, make sure you have libtool
+in your path. Also make sure gtk.m4 is in the same --prefix relative
+to your automake installation.
+
+Note that autogen.sh runs configure for you.  If you wish to pass
+options like --prefix=/usr to configure you can give those options
+to autogen.sh and they will be passed on to configure.
+
+If at all possible, please use CVS to get the latest development version of
+Gxsm.  You can do the following to get Gxsm from cvs:
+
+Anonymous CVS Access
+
+This project's SourceForge CVS repository can be checked out through anonymous (pserver) CVS with the following instruction set. The module you wish to check out must be specified as the modulename. When prompted for a password for anonymous, simply press the Enter key.
+
+cvs -d:pserver:anonymous@cvs.gxsm.sourceforge.net:/cvsroot/gxsm login
+ 
+cvs -z3 -d:pserver:anonymous@cvs.gxsm.sourceforge.net:/cvsroot/gxsm co modulename
+
+Updates from within the module's directory do not need the -d parameter.
+
+
+Please submit patches to the Gxsm Project @ SourceForge:
+http://sourceforge.net/projects/gxsm/

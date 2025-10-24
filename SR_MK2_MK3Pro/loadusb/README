@@ -1,0 +1,2 @@
+Copy your SRkernel.out (COFF2) file here and symlink it to "kernel.out",
+this is what "loadusb -r" looks for loading in kernel load mode.

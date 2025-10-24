@@ -1,0 +1,141 @@
+sranger-modules-std-dkms (0.0.50-0ubuntu8) noble; urgency=medium
+
+  * removed automatic generation of initrd from dkms.conf
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sat, 14 Dec 2024 18:11:49 +0100
+
+sranger-modules-std-dkms (0.0.50-0ubuntu7) jammy; urgency=medium
+
+  * backport to Ubuntu 22.04 
+
+ -- Thorsten Wagner <stm@users.sf.net>  Mon, 05 Aug 2024 20:58:03 +0200
+
+sranger-modules-std-dkms (0.0.50-0ubuntu6) noble; urgency=medium
+
+  * added dh-dkms to dependencies (new in Ubuntu 24.04)
+
+ -- Thorsten Wagner <stm@users.sf.net>  Thu, 09 May 2024 20:15:15 +0200
+
+sranger-modules-std-dkms (0.0.50-0ubuntu5) noble; urgency=medium
+
+  * changed to debheler >= 13 
+
+ -- Thorsten Wagner <stm@users.sf.net>  Thu, 09 May 2024 19:54:13 +0200
+
+sranger-modules-std-dkms (0.0.50-0ubuntu4) noble; urgency=medium
+
+  * release for Ubuntu 24.04 LTS/kernel 6.8
+
+ -- Thorsten Wagner <stm@users.sf.net>  Thu, 09 May 2024 19:41:24 +0200
+
+sranger-modules-std-dkms (0.0.50-0ubuntu3) jammy; urgency=medium
+
+  * release for Ubuntu 22.04 LTS/kernel 5.15.0-30-generic 
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sun, 22 May 2022 22:46:23 +0200
+
+sranger-modules-std-dkms (0.0.50-0ubuntu2) focal; urgency=medium
+
+  * trying to fix that auto-reconfigure runs after kernel update
+
+ -- Thorsten Wagner <stm@users.sf.net>  Wed, 06 Jan 2021 17:22:57 +0100
+
+sranger-modules-std-dkms (0.0.50-0ubuntu1) focal; urgency=medium
+
+  * release for Ubuntu20.04, no changes of code
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sun, 10 May 2020 09:17:28 +0200
+
+sranger-modules-std-dkms (0.0.50-0ubuntu0) bionic; urgency=medium
+
+  * V0.50 for kernel > 4.14
+
+ -- Thorsten Wagner <stm@users.sf.net>  Thu, 31 May 2018 08:59:52 +0200
+
+sranger-modules-std-dkms (0.0.1-0ubuntu14) xenial; urgency=medium
+
+  * initial release for ubuntu 16.04 LTS (xenial)
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sun, 15 May 2016 11:50:35 -0700
+
+sranger-modules-std-dkms (0.0.1-0ubuntu13) vivid; urgency=medium
+
+  * forward port to Ubuntu 15.04 (vivid)
+
+ -- Thorsten Wagner <stm@users.sf.net>  Wed, 02 Mar 2016 14:21:54 -0800
+
+sranger-modules-std-dkms (0.0.1-0ubuntu12) precise; urgency=low
+
+  * backport to Ubuntu 12.04 LTS/precise
+
+ -- Thorsten Wagner <stm@users.sf.net>  Wed, 02 Mar 2016 22:04:28 +0100
+
+sranger-modules-std-dkms (0.0.1-0ubuntu11) trusty; urgency=medium
+
+  * trusty release / Ubuntu 14.04 LTS
+  * fixed typo in kernel messages
+  * changes prerm skript - hopefully now automatic updating works
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sun, 28 Feb 2016 23:21:41 +0100
+
+sranger-modules-std-dkms (0.0.1-0ubuntu10) vivid; urgency=medium
+
+  * port to vivid ververt (Ubuntu 15.04)
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sun, 02 Aug 2015 10:53:42 -0700
+
+sranger-modules-std-dkms (0.0.1-0ubuntu9) precise; urgency=medium
+
+  * backport to precise 12.04 LTS
+
+ -- Thorsten Wagner <stm@users.sf.net>  Tue, 22 Apr 2014 20:14:19 +0200
+
+sranger-modules-std-dkms (0.0.1-0ubuntu8) trusty; urgency=medium
+
+  * module did not install on Ubuntu 14.04 LTS
+  * fine tuning of the Makefile
+  * Makefile of source can now also load and unload module
+
+ -- Thorsten Wagner <stm@users.sf.net>  Tue, 22 Apr 2014 20:14:19 +0200
+
+sranger-modules-std-dkms (0.0.1-0ubuntu7) precise; urgency=low
+
+  * inital build from new SVN repositry 
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sun, 13 Apr 2014 19:32:13 +0200
+
+sranger-modules-std-dkms (0.0.1-0ubuntu6) precise; urgency=low
+
+  * trying to fix structure 
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sat, 12 May 2012 23:53:22 +0200
+
+sranger-modules-std-dkms (0.0.1-0ubuntu5) precise; urgency=low
+
+  * upload as deb-file? 
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sat, 12 May 2012 22:18:43 +0200
+
+sranger-modules-std-dkms (0.0.1-0ubuntu4) precise; urgency=low
+
+  * removed pae-suffix of kernel-files 
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sat, 12 May 2012 21:24:41 +0200
+
+sranger-modules-std-dkms (0.0.1-0ubuntu3) precise; urgency=low
+
+  * first port to precice (Ubuntu 12.04 LTS)
+
+ -- Thorsten Wagner <stm@users.sf.net>  Sat, 12 May 2012 20:05:14 +0200
+
+sranger-modules-std-dkms (0.0.1-0ubuntu2) lucid; urgency=low
+
+  * backport to lucid
+
+ -- Thorsten Wagner <stm@users.sf.net>  Tue, 06 Dec 2011 05:55:49 +0100
+
+sranger-modules-std-dkms (0.0.1-0ubuntu1) oneiric; urgency=low
+
+  * Initial release
+
+ -- Thorsten Wagner <stm@users.sf.net>  Mon, 05 Dec 2011 07:20:29 +0100

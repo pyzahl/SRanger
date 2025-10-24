@@ -1,0 +1,39 @@
+PAC-scope:
+
+a scope tool for Signal Ranger DSP boards MK2/MK3 in conjunction with
+Gxsm specific DSP software.
+
+Main purpose:
+
+MK3 based PAC (PLL lib) tuning tool and for monitoring and step response measurements. But
+also generic scope tool for recording and monitoring any signals
+(made) availabel. Will be also support MK2.
+
+
+
+To build:
+unpack the plotmm library here -- it is exactly the plotmm library
+with a patch to support latest gtkmm and a symlink to hook in the PAC
+scope folder:
+
+tar xvjf plotmm.tar.bz2
+
+cd into plottmm, run bootstrap and configure and build via make.
+
+Check start options of PACscope:
+PACscope --help
+
+
+Building tipps:
+
+percy@mimas:~/SRanger/PAC-scope$ tar xvjf plotmm
+percy@mimas:~/SRanger/PAC-scope$ cp -r src plotmm/examples/PACscope
+percy@mimas:~/SRanger/PAC-scope$ cd plotmm
+percy@mimas:~/SRanger/PAC-scope/plotmm$ ./bootstrap 
+percy@mimas:~/SRanger/PAC-scope/plotmm$ ./configure 
+percy@mimas:~/SRanger/PAC-scope/plotmm$ make -j8
+
+
+
+
+

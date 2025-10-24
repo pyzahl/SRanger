@@ -1,0 +1,7 @@
+PACKAGE_NAME="sranger-modules-mk23"
+PACKAGE_VERSION="#MODULE_VERSION#"
+BUILT_MODULE_NAME="usb-sranger_mk23"
+MAKE="KVERSION=$kernelver make"
+CLEAN="KVERSION=$kernelver make clean"
+DEST_MODULE_LOCATION="/extra/"
+AUTOINSTALL=yes

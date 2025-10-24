@@ -1,0 +1,72 @@
+<!-- virtual Frame Body Start ======================================== -->
+<H3> Download </H3>
+
+Download of driver and tools is possible via CVS checkout, see the Signal
+Ranger Linux 
+
+<a href="http://sourceforge.net/projects/sranger/">Project Page</a> 
+
+and
+
+<a href="http://sourceforge.net/cvs/?group_id=70065">CVS Repository</a>! 
+
+Easy CVS access is possible via the 
+
+<a href="http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/sranger">Browse-CVS</a>
+
+function!
+
+<p>
+
+CVS snapshots are available here:<br>
+<a href="http://sourceforge.net/project/showfiles.php?group_id=70065&release_id=140051">CVS tar archive download</a>
+
+<p>
+
+<hr>
+
+<h3>Jump to CVS folders</h3>
+
+<ul>
+<li> <a href="http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/sranger/SRanger/">Root of the SRanger project tree </a></li>
+
+<li> <a href="http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/sranger/SRanger/modules/">Linux USB SignalRanger kernel module</a></li>
+
+<li> <a href="http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/sranger/SRanger/loadusb/">USB DSP software loader</a></li>
+
+<li> <a href="http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/sranger/SRanger/TiCC-project-files/FB_spmcontrol/">DSP: SPM Control Project</a></li>
+
+<li> <a href="http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/sranger/SRanger/TiCC-project-files/SoundField/">DSP: SoundField Project</a></li>
+
+<li> <a href="http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/sranger/SRanger/TiCC-project-files/DolbyThx/">DSP: THX Project, a open source Surround "Dolby Pro-Logic"-like Decoder</a>
+<br>
+Features:
+<ul>
+ <li> Surround Signal Decoding:<br>
+ <ul>
+  <li> from L-R (differential stereo signal)</li>
+  <li> multi (7) tap delay FIR 0..92ms</li>
+  <li> active dynamic expander (using integral signal strength)</li>
+   dynamic directional compensation (using integral phase information)</li>
+ </ul>
+ </li>
+ <li> Center signal decoding:<br>
+ <ul>
+  <li> from L+R sum signal</li>
+  <li> dynamic directional compensation for center</li>
+ </li>
+ </ul>
+ <li> Subwoofer signal (low pass FIR on Center signal)</li>
+ <li> additional (optional) Sound Field processing and mixing into the
+  surround signal via left and right 7-tap FIR, provides
+  Surround only (S), S+left FIR (SL+), S+right FIR (SR+), S+LR+
+ </li>
+ <li> Linux Python/GTK THX control GUI with lots of possible adjustments to play with...</li>
+ </ul>
+</li>
+
+</ul>
+
+<p>
+
+<!-- virtual frame body end ======================================== -->

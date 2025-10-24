@@ -1,0 +1,225 @@
+******************************************************************************
+TMS320C54x COFF vLinker                            Version 2.10
+******************************************************************************
+>> Linked Tue Apr 22 10:26:10 2003
+
+OUTPUT FILE NAME:   <\\Charon\pzahl\SRanger\TiCC-project-files\SoundField\Debug\FB_sf.out>
+ENTRY POINT SYMBOL: "_c_int00"  address: 00000bf0
+
+
+MEMORY CONFIGURATION
+
+                  name            origin    length      used    attr    fill
+         ----------------------  --------  ---------  --------  ----  --------
+         peripheral              00000000  000000000  00000000        0002
+         regs                    00000000  000000000  00000000        0001
+         RESERVED                00000000  000000000  00000000      
+         scratch                 00000060  000000000  00000000        0001
+         vectors                 00000080  000000000  00000000        0001
+         vectors                 00000080  000000000  00000000        0000
+         RESERVED_2              00000100  000000000  00000000      
+         RESERVED_2              00000100  000000000  00000000      
+         DARAM                   00000300  000000000  00000000        0001
+         DARAM                   00000300  000000000  00000000        0000
+         MailBox                 00001000  000000000  00000000  RW    0001
+         MailBox                 00001000  000000000  00000000  RW    0000
+         DARAM1                  00001023  000000000  00000000  R IX  0001
+         DARAM1                  00001023  000000000  00000000  R IX  0000
+         External_RAM            00004000  000000000  00000000        0001
+         Expansion               00004000  000000000  00000000        0000
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+___page_info__ 
+*          0    00000000    00000004     DSECT
+                  00000000    00000004     --PAGE INFORMATION--
+
+___section_info__ 
+*          0    00000000    00000004     DSECT
+                  00000000    00000004     --SECTION INFORMATION--
+
+.vectors   0    00000080    00000078     
+                  00000080    00000078     vectors.obj (.vectors)
+
+.text:2    0    00000321    0000046d     
+                  00000321    0000046d     dataprocess.obj (.text)
+
+.text      0    0000078e    00000321     
+                  0000078e    00000321     AICDriver.lib : aicdriver.obj (.text)
+
+.text:6    0    00000aaf    000000ed     
+                  00000aaf    000000ed     FB_sf.obj (.text)
+
+.text:5    0    00000b9c    00000054     
+                  00000b9c    00000054     rts.lib : exit.obj (.text)
+
+.text:4    0    00000bf0    0000004a     
+                  00000bf0    0000004a     rts.lib : boot.obj (.text)
+
+.text:3    0    00000c3a    00000007     
+                  00000c3a    00000007     rts.lib : _lock.obj (.text)
+
+.text:7    0    00000c41    00000000     
+
+.cinit     0    00000c41    00000066     
+                  00000c41    00000050     FB_sf.obj (.cinit)
+                  00000c91    00000009     rts.lib : exit.obj (.cinit)
+                  00000c9a    00000006             : _lock.obj (.cinit)
+                  00000ca0    00000006     dataprocess.obj (.cinit)
+                  00000ca6    00000001     --HOLE-- [fill = 0000]
+
+.bss:2     1    00000300    00000021     UNINITIALIZED
+                  00000300    00000021     dataprocess.obj (.bss)
+
+.bss       1    00000ca7    00000039     UNINITIALIZED
+                  00000ca7    00000039     AICDriver.lib : aicdriver.obj (.bss)
+
+.bss:4     1    00000ce0    00000023     UNINITIALIZED
+                  00000ce0    00000023     rts.lib : exit.obj (.bss)
+
+dmabuf     1    00000d03    00000010     
+                  00000d03    00000010     AICDriver.lib : aicdriver.obj (dmabuf)
+
+.bss:3     1    00000d13    00000002     UNINITIALIZED
+                  00000d13    00000002     rts.lib : _lock.obj (.bss)
+
+.bss       1    00001024    00000046     UNINITIALIZED
+                  00001024    00000046     FB_sf.obj (.bss)
+
+left_delayline 
+*          1    00001400    00000000     UNINITIALIZED
+
+right_delayline 
+*          1    00001400    00000000     UNINITIALIZED
+
+left_delayline_right_delayline 
+*          1    00001400    00001000     UNINITIALIZED
+                  00001400    00000800     filter.obj (right_delayline)
+                  00001c00    00000800     filter.obj (left_delayline)
+
+.stack     1    00003e00    00000100     UNINITIALIZED
+                  00003e00    00000000     rts.lib : boot.obj (.stack)
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address    name
+--------   ----
+00000ca7   $bss
+00000ca7   .bss
+0000078e   .text
+00000bed   C$$EXIT
+00000d03   CH1
+00000d07   CH2
+00000d0b   CH3
+00000d0f   CH4
+000008ae   ISRDMA
+00000319   _IdleTimeTmp
+00000100   __STACK_SIZE
+00000ca7   ___bss__
+00000c41   ___cinit__
+00000ce0   ___end__
+00000aaf   ___etext__
+0000078e   ___text__
+00000d01   __cleanup_ptr
+00000d02   __dtors_ptr
+00000001   __lflags
+00000d13   __lock
+00000c3a   __nop
+00000c3b   __register_lock
+00000c3e   __register_unlock
+00000d14   __unlock
+00000bed   _abort
+00000caf   _aicreg
+00000bcb   _atexit
+00000318   _blcklen
+00000bf0   _c_int00
+0000031e   _center
+00000321   _dataprocess
+0000031a   _delay
+00000b9c   _exit
+00001040   _fir_lf
+0000105c   _fir_lr
+00001032   _fir_rf
+0000104e   _fir_rr
+00000cd0   _iobuf
+00000320   _k
+00001c00   _left_delayline
+00000aaf   _main
+00000308   _memb
+00000300   _offset
+0000031b   _result
+00001400   _right_delayline
+0000078e   _start_aic
+00001024   _state
+000008a8   _stop_aic
+0000031c   _sum
+00000c41   cinit
+00000ce0   end
+00000aaf   etext
+ffffffff   pinit
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address    name
+--------   ----
+00000001   __lflags
+00000100   __STACK_SIZE
+00000300   _offset
+00000308   _memb
+00000318   _blcklen
+00000319   _IdleTimeTmp
+0000031a   _delay
+0000031b   _result
+0000031c   _sum
+0000031e   _center
+00000320   _k
+00000321   _dataprocess
+0000078e   .text
+0000078e   ___text__
+0000078e   _start_aic
+000008a8   _stop_aic
+000008ae   ISRDMA
+00000aaf   ___etext__
+00000aaf   _main
+00000aaf   etext
+00000b9c   _exit
+00000bcb   _atexit
+00000bed   C$$EXIT
+00000bed   _abort
+00000bf0   _c_int00
+00000c3a   __nop
+00000c3b   __register_lock
+00000c3e   __register_unlock
+00000c41   ___cinit__
+00000c41   cinit
+00000ca7   $bss
+00000ca7   .bss
+00000ca7   ___bss__
+00000caf   _aicreg
+00000cd0   _iobuf
+00000ce0   ___end__
+00000ce0   end
+00000d01   __cleanup_ptr
+00000d02   __dtors_ptr
+00000d03   CH1
+00000d07   CH2
+00000d0b   CH3
+00000d0f   CH4
+00000d13   __lock
+00000d14   __unlock
+00001024   _state
+00001032   _fir_rf
+00001040   _fir_lf
+0000104e   _fir_rr
+0000105c   _fir_lr
+00001400   _right_delayline
+00001c00   _left_delayline
+ffffffff   pinit
+
+[53 symbols]

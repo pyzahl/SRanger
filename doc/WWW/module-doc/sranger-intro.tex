@@ -1,0 +1,94 @@
+%/* Signal Ranger USB linux driver Documentation
+% * 
+% * Copyright (C) 2003 Percy Zahl
+% *
+% * Authors: Percy Zahl <zahl@users.sf.net>
+% * WWW Home: http://sranger.sf.net
+% *
+% * This program is free software; you can redistribute it and/or modify
+% * it under the terms of the GNU General Public License as published by
+% * the Free Software Foundation; either version 2 of the License, or
+% * (at your option) any later version.
+% *
+% * This program is distributed in the hope that it will be useful,
+% * but WITHOUT ANY WARRANTY; without even the implied warranty of
+% * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% * GNU General Public License for more details.
+% *
+% * You should have received a copy of the GNU General Public License
+% * along with this program; if not, write to the Free Software
+% * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
+% */
+
+\chapter{Front Matter}
+\label{ch:abstract}
+
+{\large\bf
+    Signal Ranger Linux Project:\\
+    drivers, utilities, demos and documentation\\[1mm]
+    Copyright (C) 2003 Percy Zahl\\
+    Email: \SREmail{zahl@users.sourceforge.net}\\
+}
+
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; see the file COPYING.  If not, write to
+    the Free Software Foundation, Inc., 59 Temple Place - Suite 330,
+    Boston, MA 02111-1307, USA.
+
+    See the end of this document for complete license: \ref{app:gpl}
+
+\newpage
+\section{Abstract}
+
+The \SRWebLinkText{sranger.sf.net}{\SR}\footnote{The Project can be
+  found in the Internet at \SRWebLink{sranger.sf.net}}\ project is
+focusing on the development of an open source software environment to
+use the \SR\ DSP board (manufactured by
+\SRWebLinkText{www.softdb.com}{Soft dB}) with Linux and it provides a
+growing set of open source DSP software projects related to the Signal
+Ranger DSP board.
+
+\begin{itemize}
+\item Supported boards: \SR -SP2 and \SR -STD (needs the specialilized
+  firmware loader to work)
+\item Generic \SR\ Hardware support for Linux: USB driver module "usb-sranger",
+  tested on i386 and PPC platforms with the 2.4.x Linux kernel
+\item First stage (renumeration) firmwareloader for \SR -STD is
+  suppied as static binary for i386 and PPC via
+  \SRWebLinkText{sourceforge.net/project/showfiles.php?group_id=70065&release_id=183498}{SF-filearea}
+  (support for other platforms is possible, please ask the author!)
+\item Tools: COFF2 loader and DSP memory debugging and watch tool
+\item DSP applications:
+  \begin{itemize}
+  \item SPM DSP software, used by \SRWebLinkText{gxsm.sf.net}{Gxsm}
+  \item Linux controls SRanger: Sound field processing demo
+  \item THX: Dolby (digital) ``Pro-Logic'' like Surround Decoder DSP software project
+  \item and more \dots
+  \end{itemize}
+\end{itemize}
+
+This documentation expects the user to be familiar with the Signal
+Ranger DSP board itself -- the Signal Ranger comes with a
+documentation covering that part (\SRWebLinkText{www.softdb.com}{Soft
+  dB}). But it covers how to install and use the provided Linux tools
+and describes the features of the Linux -- DSP interface. It also
+expects the user to be a little familiar with UNIX/Linux device
+mechanism. But it contains simple examples (written in C and Python)
+showing how to write and read data from and to the DSP via the
+\SRFile{/dev/sranger0}.
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "sranger-main"
+%%% End: 
+

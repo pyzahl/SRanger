@@ -1,0 +1,481 @@
+******************************************************************************
+         TMS320C55x COFF Linker Unix Version 2.56              
+******************************************************************************
+>> Linked Wed Mar 19 18:52:28 2008
+
+OUTPUT FILE NAME:   <FB_spmcontrol.out>
+ENTRY POINT SYMBOL: "_c_int00"  address: 000045a1
+
+
+MEMORY CONFIGURATION
+
+                  name            origin    length      used    attr    fill
+                                 (bytes)   (bytes)    (bytes)
+         ----------------------  --------  ---------  --------  ----  --------
+PAGE  0: RESERVED                00000000   00000100  00000016  R   
+         vectors                 00000100   000000fc  000000f8  RW X
+         VTRAPKERN               000001fc   00000004  00000000  R   
+         MailBox                 00000200   0000020f  00000000  RW  
+         RESERVED_2              00000410   000003f0  000003e8  R   
+         DARAM0                  00000800   00007800  00006fa0  RW X
+         DARAM1M                 00008000   00000200  00000200  RW X
+         DARAM1V                 00008200   00000e00  00000e00  RW X
+         DARAM1F                 00009000   00007000  00007000  RW X
+         SDRAM                   00010000   003f0000  00000000  RW X
+         FLASH                   00800000   00200000  00000000  RW X
+         FPGA                    00c00000   00400000  00000000  RW  
+
+PAGE  2: PERIPHERAL              00000000   0000a020  00000000  RW  
+         IOSPACE_FREE            0000a021   000050cf  00000000  RW  
+
+
+SECTION ALLOCATION MAP
+(Addresses surrounded by []'s are displayed for convenience only!)
+
+output                                                          attributes/
+section   page  orgn(bytes) orgn(words) len(bytes) len(words)   input sections
+--------  ----  ----------- ----------- ---------- ----------   --------------
+.ioport      0   [ 00000000 ]  00000000          *   0000000b   UNINITIALIZED
+                 [ 00000000 ]  00000000          *   0000000b   FB_spm_probe.obj (.ioport)
+
+.vectors     0   [ 00000100 ]  00000080          *   00000000   UNINITIALIZED
+
+vectors      0     00000100  [ 00000080 ] 000000f8          *   
+                   00000100  [ 00000080 ] 000000f8          *   vectors.obj (vectors)
+
+.stack       0   [ 00000410 ]  00000208          *   000001f4   UNINITIALIZED
+
+.pinit       0   [ 00000800 ]  00000400          *   00000000   
+
+.const       0   [ 00000800 ]  00000400          *   00000000   UNINITIALIZED
+
+.data        0   [ 00000800 ]  00000400          *   00000000   UNINITIALIZED
+
+.cinit       0   [ 00000800 ]  00000400          *   000004fa   
+                 [ 00000800 ]  00000400          *   0000032a   FB_spm.obj (.cinit)
+                 [ 00000e54 ]  0000072a          *   00000189   FB_spm_probe.obj (.cinit)
+                 [ 00001166 ]  000008b3          *   00000016   dataprocess.obj (.cinit)
+                 [ 00001192 ]  000008c9          *   00000010   FB_spm_statemaschine.obj (.cinit)
+                 [ 000011b2 ]  000008d9          *   0000000e   rts55.lib : exit.obj (.cinit)
+                 [ 000011ce ]  000008e7          *   0000000a             : _lock.obj (.cinit)
+                 [ 000011e2 ]  000008f1          *   00000004   FB_spm_areascan.obj (.cinit)
+                 [ 000011ea ]  000008f5          *   00000004   FB_spm_autoapproach.obj (.cinit)
+                 [ 000011f2 ]  000008f9          *   00000001   --HOLE-- [fill = 0]
+
+.text        0     000011f4  [ 000008fa ] 0000340d          *   
+                   000011f4  [ 000008fa ] 00000d8e          *   FB_spm_probe.obj (.text)
+                   00001f82  [ 00000fc1 ] 00000002          *   --HOLE-- [fill = 20]
+                   00001f84  [ 00000fc2 ] 000009ad          *   FB_spm_areascan.obj (.text)
+                   00002931  [ 00001498+] 00000003          *   --HOLE-- [fill = 20]
+                   00002934  [ 0000149a ] 000008e1          *   dataprocess.obj (.text)
+                   00003215  [ 0000190a+] 00000003          *   --HOLE-- [fill = 20]
+                   00003218  [ 0000190c ] 000005f0          *   FB_spm.obj (.text)
+                   00003808  [ 00001c04 ] 00000427          *   CodeDSPAIC24Driver_16.lib : DriverAIC24.obj (.text)
+                   00003c2f  [ 00001e17+] 00000001          *   --HOLE-- [fill = 20]
+                   00003c30  [ 00001e18 ] 000003a3          *   FB_spm_autoapproach.obj (.text)
+                   00003fd3  [ 00001fe9+] 00000001          *   --HOLE-- [fill = 20]
+                   00003fd4  [ 00001fea ] 0000015e          *   FB_spm_statemaschine.obj (.text)
+                   00004132  [ 00002099 ] 00000002          *   --HOLE-- [fill = 20]
+                   00004134  [ 0000209a ] 00000070          *   FB_spm_offsetmove.obj (.text)
+                   000041a4  [ 000020d2 ] 00000067          *   FB_spm_CoolRunner_puls.obj (.text)
+                   0000420b  [ 00002105+] 000000da          *   rts55.lib : divli.obj (.text)
+                   000042e5  [ 00002172+] 000000b2          *   feedback.obj (.text)
+                   00004397  [ 000021cb+] 000000a5          *   feedback_linear.obj (.text)
+                   0000443c  [ 0000221e ] 00000099          *   rts55.lib : exit.obj (.text)
+                   000044d5  [ 0000226a+] 0000006b          *             : autoinit.obj (.text)
+                   00004540  [ 000022a0 ] 00000061          *   spm_log.obj (.text)
+                   000045a1  [ 000022d0+] 00000048          *   rts55.lib : boot.obj (.text)
+                   000045e9  [ 000022f4+] 00000010          *             : _lock.obj (.text)
+                   000045f9  [ 000022fc+] 00000007          *             : exit.obj (.text:CIO_breakpoint)
+                   00004600  [ 00002300 ] 00000001          *   --HOLE-- [fill = 20]
+
+dmabuf       0   [ 00004602 ]  00002301          *   00000040   
+                 [ 00004602 ]  00002301          *   00000040   CodeDSPAIC24Driver_16.lib : DriverAIC24.obj (dmabuf)
+
+LPOLYCOEF 
+*            0   [ 00004682 ]  00002341          *   0000000a   
+                 [ 00004682 ]  00002341          *   0000000a   spm_log.obj (LPOLYCOEF)
+
+Unused_ISR 
+*            0     00004696  [ 0000234b ] 00000003          *   
+                   00004696  [ 0000234b ] 00000002          *   vectors.obj (Unused_ISR)
+                   00004698  [ 0000234c ] 00000001          *   --HOLE-- [fill = 20]
+
+.bss         0   [ 0000469c ]  0000234e          *   00001690   UNINITIALIZED
+                 [ 0000469c ]  0000234e          *   00001300   FB_spm.obj (.bss)
+                 [ 00006c9c ]  0000364e          *   000001ea   FB_spm_probe.obj (.bss)
+                 [ 00007070 ]  00003838          *   00000120   CodeDSPAIC24Driver_16.lib : DriverAIC24.obj (.bss)
+                 [ 000072b0 ]  00003958          *   00000046   rts55.lib : exit.obj (.bss)
+                 [ 0000733c ]  0000399e          *   0000001b   dataprocess.obj (.bss)
+                 [ 00007374 ]  000039ba          *   0000001a   FB_spm_areascan.obj (.bss)
+                 [ 000073a8 ]  000039d4          *   00000004   rts55.lib : _lock.obj (.bss)
+                 [ 000073b0 ]  000039d8          *   00000004   FB_spm_statemaschine.obj (.bss)
+                 [ 000073b8 ]  000039dc          *   00000002   FB_spm_autoapproach.obj (.bss)
+
+.sysstack 
+*            0   [ 000073bc ]  000039de          *   000001f4   UNINITIALIZED
+
+MAGIC        0   [ 00008000 ]  00004000          *   00000100   UNINITIALIZED
+                 [ 00008000 ]  00004000          *   00000100   FB_spm_magic.obj (MAGIC)
+
+PRBVH        0   [ 00008200 ]  00004100          *   00000700   UNINITIALIZED
+                 [ 00008200 ]  00004100          *   00000700   FB_spm_magic.obj (PRBVH)
+
+PRBDF        0   [ 00009000 ]  00004800          *   00003800   UNINITIALIZED
+                 [ 00009000 ]  00004800          *   00003800   FB_spm_magic.obj (PRBDF)
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+abs. value/
+byte addr   word addr   name
+---------   ---------   ----
+            0000234e    .bss
+            00000400    .data
+000011f4                .text
+000045fa                C$$EXIT
+            00002301    CH1
+            00002311    CH2
+            00002321    CH3
+            00002331    CH4
+00003997                ISRDMA
+00000410                ISRKernel
+            000039da    _AIC_stop_mode
+            000039c0    _AS_AIC_data_sum
+            000039d2    _AS_AIC_num_samples
+            000039bf    _AS_ch2nd_constheight_enabled
+            000039be    _AS_ch2nd_scan_switch
+            000039ba    _AS_ip
+            000039bb    _AS_jp
+            000039bc    _AS_kp
+            000039bd    _AS_mod
+            0000262a    _CR_generic_io
+            0000261d    _CR_out_pulse
+            000039af    _IdleTimeTmp
+            000037dc    _PRB_ACPhIdxA
+            000037dd    _PRB_ACPhIdxB
+            000037de    _PRB_ACPhIdxdBA
+            000037e0    _PRB_ACPhaseA32
+            00003824    _PRB_AIC_data_sum
+            000037df    _PRB_AIC_num_samples
+            000037da    _PRB_AveCount
+            000037e2    _PRB_data_sum
+            000037d5    _PRB_ki
+            000037e4    _PRB_korrel_sum1stA
+            00003804    _PRB_korrel_sum1stB
+            000037f4    _PRB_korrel_sum2ndA
+            00003814    _PRB_korrel_sum2ndB
+            00003837    _PRB_lockin_restart_flg
+            000037db    _PRB_modindex
+            000037d6    _PRB_ref1stA
+            000037d8    _PRB_ref1stB
+            000037d7    _PRB_ref2ndA
+            000037d9    _PRB_ref2ndB
+            00003836    _PRB_section_count
+            000036ce    _PRB_sinreftabA
+            0000374e    _PRB_sinreftabB
+            0000364e    _PRB_sintab
+            000037d4    _PRB_store_nx
+            000037d1    _PRB_store_nx_finish
+            000037ce    _PRB_store_nx_init
+            00000000    _Port0
+            00000001    _Port1
+            00000002    _Port2
+            00000003    _Port3
+            00000004    _Port4
+            00000005    _Port5
+            00000006    _Port6
+            00000007    _Port7
+            00000008    _Port8
+            00000009    _Port9
+            0000000a    _PortA
+00000494                _RESET_K
+00004696                _UnusedIsr
+            000039d3    _Z_data_buffer
+000003e8                __STACK_SIZE
+000003e8                __SYSSTACK_SIZE
+            0000234e    ___bss__
+            00000400    ___cinit__
+            00000400    ___data__
+            00000400    ___edata__
+            000039de    ___end__
+00004601                ___etext__
+ffffffff                ___pinit__
+000011f4                ___text__
+            0000399a    __cleanup_ptr
+0000420b                __divli
+            0000399c    __dtors_ptr
+            000039d4    __lock
+000045e9                __nop
+000045eb                __register_lock
+000045f2                __register_unlock
+            00000208    __stack
+            000039de    __sysstack
+            000039d6    __unlock
+000045f9                _abort
+00001aac                _add_probe_vector
+            00003838    _aic24reg
+            00002372    _analog
+            000039dc    _app_ci_signum
+00004408                _asm_calc_setpoint_lin
+0000435f                _asm_calc_setpoint_log
+00004397                _asm_feedback_lin
+000042e5                _asm_feedback_log
+0000448b                _atexit
+000044d5                _auto_init
+            0000260a    _autoapp
+            000039ae    _blcklen
+000045a1                _c_int00
+0000205c                _check_scan_event_trigger
+00001a24                _clear_probe_data_srcs
+00002094                _clear_summing_data
+0000192c                _close_counter
+            0000263e    _datafifo
+00002934                _dataprocess
+            0000236f    _dfm_fuzzymix
+00003fd4                _dsp_idle_loop
+00001f80                _dummy
+0000443c                _exit
+            0000236a    _external
+            000039d8    _extmem
+            0000235e    _feedback
+            000039b2    _feedback_hold
+000041f0                _init_CR_out_pulse
+00002884                _init_area_scan
+00003fa8                _init_autoapp
+00001e74                _init_lockin
+00001f74                _init_lockin_for_bgjob
+00004198                _init_offset_move
+00001f40                _init_probe
+00001e60                _init_probe_fifo
+00001e44                _init_probe_module
+00001f84                _integrate_as_data_srcs
+0000183c                _integrate_probe_data_srcs
+            00003918    _iobuf
+            00004000    _magic
+00003218                _main
+            0000399e    _memb
+            000039b5    _mout6_bias
+            000039b6    _mout_orig
+            0000257a    _move
+00001934                _next_section
+            000039b3    _pipi
+            00004800    _prbdf
+            00004100    _prbvh
+            000025e8    _probe
+000016f0                _probe_append_header_and_positionvector
+            00003644    _probe_datafifo
+00001e40                _probe_restore
+00001e3c                _probe_store
+000020c8                _push_area_scan_data
+000011f4                _restart_counter
+000041b0                _run_CR_out_pulse
+00002338                _run_area_scan
+00003f90                _run_autoapp
+00001b54                _run_lockin
+00003c84                _run_mover
+00004134                _run_offset_move
+00001a60                _run_one_time_step
+00001d24                _run_probe
+00003e4c                _run_tip_app
+            0000258e    _scan
+            000025c6    _scan_event_trigger
+            000039b4    _scnt
+            000039d9    _setpoint_old
+0000182c                _setup_counter
+            000039db    _sleepcount
+00004540                _spm_logn
+00003808                _start_aic24
+            0000234e    _state
+000041a4                _stop_CR_out_pulse
+00003990                _stop_aic24
+00003c30                _stop_autoapp
+00001808                _stop_probe
+00001248                _store_probe_data_srcs
+            000039b0    _tmpsum
+00001204                _update_count
+            000039dd    _waveptr
+            00000400    cinit
+            00000400    edata
+            000039de    end
+00004601                etext
+ffffffff                pinit
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+abs. value/
+byte addr   word addr   name
+---------   ---------   ----
+            00000000    _Port0
+            00000001    _Port1
+            00000002    _Port2
+            00000003    _Port3
+            00000004    _Port4
+            00000005    _Port5
+            00000006    _Port6
+            00000007    _Port7
+            00000008    _Port8
+            00000009    _Port9
+            0000000a    _PortA
+000003e8                __STACK_SIZE
+000003e8                __SYSSTACK_SIZE
+            00000208    __stack
+00000410                ISRKernel
+00000494                _RESET_K
+            00000400    ___edata__
+            00000400    ___cinit__
+            00000400    ___data__
+            00000400    .data
+            00000400    edata
+            00000400    cinit
+000011f4                _restart_counter
+000011f4                ___text__
+000011f4                .text
+00001204                _update_count
+00001248                _store_probe_data_srcs
+000016f0                _probe_append_header_and_positionvector
+00001808                _stop_probe
+0000182c                _setup_counter
+0000183c                _integrate_probe_data_srcs
+0000192c                _close_counter
+00001934                _next_section
+00001a24                _clear_probe_data_srcs
+00001a60                _run_one_time_step
+00001aac                _add_probe_vector
+00001b54                _run_lockin
+00001d24                _run_probe
+00001e3c                _probe_store
+00001e40                _probe_restore
+00001e44                _init_probe_module
+00001e60                _init_probe_fifo
+00001e74                _init_lockin
+00001f40                _init_probe
+00001f74                _init_lockin_for_bgjob
+00001f80                _dummy
+00001f84                _integrate_as_data_srcs
+0000205c                _check_scan_event_trigger
+00002094                _clear_summing_data
+000020c8                _push_area_scan_data
+00002338                _run_area_scan
+00002884                _init_area_scan
+00002934                _dataprocess
+00003218                _main
+00003808                _start_aic24
+00003990                _stop_aic24
+00003997                ISRDMA
+00003c30                _stop_autoapp
+00003c84                _run_mover
+00003e4c                _run_tip_app
+00003f90                _run_autoapp
+00003fa8                _init_autoapp
+00003fd4                _dsp_idle_loop
+00004134                _run_offset_move
+00004198                _init_offset_move
+000041a4                _stop_CR_out_pulse
+000041b0                _run_CR_out_pulse
+000041f0                _init_CR_out_pulse
+0000420b                __divli
+000042e5                _asm_feedback_log
+0000435f                _asm_calc_setpoint_log
+00004397                _asm_feedback_lin
+00004408                _asm_calc_setpoint_lin
+0000443c                _exit
+0000448b                _atexit
+000044d5                _auto_init
+00004540                _spm_logn
+000045a1                _c_int00
+000045e9                __nop
+000045eb                __register_lock
+000045f2                __register_unlock
+000045f9                _abort
+000045fa                C$$EXIT
+00004601                etext
+00004601                ___etext__
+            00002301    CH1
+            00002311    CH2
+            00002321    CH3
+            00002331    CH4
+00004696                _UnusedIsr
+            0000234e    .bss
+            0000234e    ___bss__
+            0000234e    _state
+            0000235e    _feedback
+            0000236a    _external
+            0000236f    _dfm_fuzzymix
+            00002372    _analog
+            0000257a    _move
+            0000258e    _scan
+            000025c6    _scan_event_trigger
+            000025e8    _probe
+            0000260a    _autoapp
+            0000261d    _CR_out_pulse
+            0000262a    _CR_generic_io
+            0000263e    _datafifo
+            00003644    _probe_datafifo
+            0000364e    _PRB_sintab
+            000036ce    _PRB_sinreftabA
+            0000374e    _PRB_sinreftabB
+            000037ce    _PRB_store_nx_init
+            000037d1    _PRB_store_nx_finish
+            000037d4    _PRB_store_nx
+            000037d5    _PRB_ki
+            000037d6    _PRB_ref1stA
+            000037d7    _PRB_ref2ndA
+            000037d8    _PRB_ref1stB
+            000037d9    _PRB_ref2ndB
+            000037da    _PRB_AveCount
+            000037db    _PRB_modindex
+            000037dc    _PRB_ACPhIdxA
+            000037dd    _PRB_ACPhIdxB
+            000037de    _PRB_ACPhIdxdBA
+            000037df    _PRB_AIC_num_samples
+            000037e0    _PRB_ACPhaseA32
+            000037e2    _PRB_data_sum
+            000037e4    _PRB_korrel_sum1stA
+            000037f4    _PRB_korrel_sum2ndA
+            00003804    _PRB_korrel_sum1stB
+            00003814    _PRB_korrel_sum2ndB
+            00003824    _PRB_AIC_data_sum
+            00003836    _PRB_section_count
+            00003837    _PRB_lockin_restart_flg
+            00003838    _aic24reg
+            00003918    _iobuf
+            0000399a    __cleanup_ptr
+            0000399c    __dtors_ptr
+            0000399e    _memb
+            000039ae    _blcklen
+            000039af    _IdleTimeTmp
+            000039b0    _tmpsum
+            000039b2    _feedback_hold
+            000039b3    _pipi
+            000039b4    _scnt
+            000039b5    _mout6_bias
+            000039b6    _mout_orig
+            000039ba    _AS_ip
+            000039bb    _AS_jp
+            000039bc    _AS_kp
+            000039bd    _AS_mod
+            000039be    _AS_ch2nd_scan_switch
+            000039bf    _AS_ch2nd_constheight_enabled
+            000039c0    _AS_AIC_data_sum
+            000039d2    _AS_AIC_num_samples
+            000039d3    _Z_data_buffer
+            000039d4    __lock
+            000039d6    __unlock
+            000039d8    _extmem
+            000039d9    _setpoint_old
+            000039da    _AIC_stop_mode
+            000039db    _sleepcount
+            000039dc    _app_ci_signum
+            000039dd    _waveptr
+            000039de    ___end__
+            000039de    __sysstack
+            000039de    end
+            00004000    _magic
+            00004100    _prbvh
+            00004800    _prbdf
+ffffffff                pinit
+ffffffff                ___pinit__
+
+[170 symbols]

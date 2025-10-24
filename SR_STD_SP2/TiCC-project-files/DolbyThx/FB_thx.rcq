@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+
+<!-- Created for Code Composer Studio project \\Charon\pzahl\SRanger\TiCC-project-files\SoundField\FB_sf.pjt. Created on April 14, 2003. -->
+
+<recipe
+   version="7"
+   host="windows"
+   targets="500"
+   name="FB_thx"
+   full_path="\\\\Charon\\pzahl\\SRanger\\TiCC-project-files\\DolbyThx\\FB_thx.rcq"
+   comment="Created for Code Composer Studio project \\\\Charon\\pzahl\\SRanger\\TiCC-project-files\\SoundField\\FB_sf.pjt. Created on April 14, 2003."
+   partials="0"
+   auto_inits="1"
+   data_kind_fixup="0"
+   args=".\\FB_sf.arg"
+   cmds=".\\Debug.lkv,.\\FB_thx.prj"
+   mems=".\\FB_thx_SignalRanger.mem"
+   map_project_bindings="Memory Maps\\SignalRanger;All Input Files\\FB_thx"
+   strategies=".\\FB_thx.str"
+/>

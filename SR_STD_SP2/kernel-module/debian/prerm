@@ -1,0 +1,29 @@
+#!/bin/sh
+
+NAME=sranger-modules-std
+DEB_NAME=$NAME-dkms
+CVERSION=`dpkg-query -W -f='${Version}' $DEB_NAME | cut -d\: -f2`
+
+
+set -e
+
+case "$1" in
+    remove|upgrade|deconfigure)
+      if [  "`dkms status -m $NAME`" ]; then
+         dkms remove -m $NAME -v $CVERSION --all > /dev/null
+      fi
+    ;;
+
+    failed-upgrade)
+    ;;
+
+    *)
+        echo "prerm called with unknown argument \`$1'" >&2
+        exit 1
+    ;;
+esac
+
+#DEBHELPER#
+
+exit 0
+

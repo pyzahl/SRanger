@@ -1,0 +1,471 @@
+%/* Signal Ranger USB linux driver Documentation
+% * 
+% * Copyright (C) 2003 Percy Zahl
+% *
+% * Authors: Percy Zahl <zahl@users.sf.net>
+% * WWW Home: http://sranger.sf.net
+% *
+% * This program is free software; you can redistribute it and/or modify
+% * it under the terms of the GNU General Public License as published by
+% * the Free Software Foundation; either version 2 of the License, or
+% * (at your option) any later version.
+% *
+% * This program is distributed in the hope that it will be useful,
+% * but WITHOUT ANY WARRANTY; without even the implied warranty of
+% * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% * GNU General Public License for more details.
+% *
+% * You should have received a copy of the GNU General Public License
+% * along with this program; if not, write to the Free Software
+% * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
+% */
+
+\chapter{The \SR\ USB Linux kernel module}
+
+\label{ch:module}
+
+To support the \SR\ DSP board by Linux a kernel module was written. It
+is based on the ``usb-skeleton driver 0.7'', which is included in the
+Linux 2.4.x kernel tree. This is a very good starting point for
+writing new USB device drivers. Here are some USB related WWW sites:
+
+\SRWebLink{www.linux-usb.org}
+
+\SRWebLink{libusb.sourceforge.net/doc/index.html}
+
+\SRWebLink{www.beyondlogic.org/usbnutshell/usb4.htm}
+
+\SRWebLink{linux-hotplug.sourceforge.net/}
+
+\SRNote{The {\bf Signal Ranger-SP2} is supported natively. Support of
+  the {\bf Signal Ranger-STD} is now available, the extra firmware loader is
+  needed, see chapter \ref{SR-STD-setup}. After firmware
+  load/renumeration it is detected by the unified module as described
+  here.}
+
+\section{Installation}
+\label{SR-modsetup}
+
+\subsection{Quick-start -- Linux 2.4.x}
+To build the \SR\footnote{I assume a Signal Ranger -SP2 or -STD board
+  with Vendor/Product: 0xa59/0x103 (SP2), 0xa59/x0101 (STD), if your
+  board is found (not accepted) with 0xa59/0x100 (STD, not
+  renumerated) the firmware has not yet been downloaded! See
+  \ref{SR-STD-setup}.} module follow this guidelines:
+
+\begin{itemize}
+\item have a installed and configured Linux kernel 2.4.x in \SRFile{/usr/src/linux}
+\item get the \SRFile{SRanger} module from CVS
+\item change into the directory \SRFile{SRanger} and run \SRExec{./autogen}
+\item change into the directory \SRFile{SRanger/modules} and run \SRExec{make}
+\item run \SRExec{make install}\ as root to create \SRFile{/dev/sranger0..3}
+  or execute manually:\\
+  \SRExec{mknod -m 666 /dev/sranger0 c 180 200},\\
+  \SRExec{mknod -m 666 /dev/sranger1 c 180 201},\\
+  \dots\footnote{create as many device file system nodes (up to 16) as you need.}\\
+  \SRExec{mknod -m 666 /dev/sranger15 c 180 215}
+\item change into the directory \SRFile{SRanger/loadusb} and run \SRExec{make}
+\end{itemize}
+
+To load the module run \SRExec{insmod usb-sranger.o} as root.
+
+\subsection{Quick-start -- Linux 2.6.x}
+Assuming any Linux 2.6.x system with propper Linux kernel headers and gcc development tools installed.
+Have a look at the kernel module make and install instructions in \SRFile{SRanger/modules-2.6.x/INSTALL} for details.
+
+To build the module\SR\footnote{I assume a Signal Ranger -SP2 or -STD board
+  with Vendor/Product: 0xa59/0x103 (SP2), 0xa59/x0101 (STD), if your
+  board is found (not accepted) with 0xa59/0x100 (STD, not
+  renumerated) the firmware has not yet been downloaded! See
+  \ref{SR-STD-setup}.} you need to run this from command line, replace the
+  kernel source paths below to match your version! And make sure you
+  are using the same gcc (i.e. gcc-4.0, or such) as used for kernel
+  compilation! Where ``sudo'' is put in front of the commands below yo
+  need root permissions or your password if you are granted sudo
+  rights.
+
+\begin{itemize}
+\item get the \SRFile{SRanger} module from CVS
+\item change into the directory \SRFile{SRanger} and run \SRExec{./autogen} and \SRExec{make}
+\item change into the directory \SRFile{SRanger/modules-2.6.x}
+\item To build it: \SRExec{make -C /usr/src/linux-2.6.12 SUBDIRS=\$PWD modules}
+\item To install it: \SRExec{make -C /usr/src/linux-2.6.12 SUBDIRS=\$PWD modules\_install}
+\item To load it: \SRExec{sudo insmod usb-sranger.ko}
+\item From this point you are ready. Plug in the SR-SP2, or -STD (this one needs the firmware loaded before proceeding, see next chapter)
+\item To fix/adjust permissions: \SRExec{sudo chmod a+rw /dev/sranger0}
+\end{itemize}
+
+\SRNote{For some reason on some systems you may need to fix permission
+  after loading, the device will occurr automatically after insmod!
+  Also check kernel messages "dmesg" and list you usb bus
+  (\SRExec{lsusb -v}) in case of troubles.}
+
+
+
+
+\subsection{Signal Ranger-STD firmware loader setup}
+\label{SR-STD-setup}
+
+A little background first, the \SR -STD needs a ``first-stage''
+firmware (of the USB controller on the SR board) download to get alive
+and then it ``renumerates'' itself on the USB bus and finally responds
+as Vendor/Product: 0xa59/x0101 (STD, firmware loaded). Only in this state
+it is detected by the Linux driver described here.
+
+To get the firmware on the board please download the \SRFile{fxload-sr-xxx}
+binary for your platform (xxx=''i386'' or ``ppc'') from here:
+\SRWebLinkText{sourceforge.net/project/showfiles.php?group_id=70065&release_id=183498}{SF-filearea}
+(support for other platforms is possible, please ask the author!)
+The binaries are zipped using bzip2 (\SRFile{.bz2} extension), use bunzip2 to unpack!
+
+This program is compatible to the standard Linux tool called
+\SRFile{fxload}, except it incorporates the Signal Ranger firmware in
+binary form\footnote{The firmware contained herein is Copyright (C)
+  2003 by B.Paillard and SoftdB, http://www.softdb.com/ as an
+  unpublished work. This notice does not imply unrestricted or public
+  access to the source code from which this firmware image is derived.
+  Except as noted below this firmware image may not be reproduced,
+  used, sold or transferred to any third party without SoftDb's prior
+  written consent.  All Rights Reserved.} and you are allowed to use
+it as it is.
+
+This version of \SRFile{fxload-sr-xxx} is compatible to the Linux
+fxload, but it knows the \SR -STD firmware if it is called like:
+
+\SRFile{fxload-sr-xxx -I SRangerFx}
+
+
+Command line options of fxload (\SRFile{fxload-sr-xxx --help}) are:
+
+{\small
+{\small\begin{verbatim}
+usage: ./fxload [-vV] [-t type] [-D devpath]
+                [-I firmware_hexfile | 'SRangerFx'] 
+                [-s loader] [-c config_byte]
+                [-L link] [-m mode]
+... [-D devpath] overrides DEVICE= in env
+... device types:  one of an21, fx, fx2
+... at least one of -I, -L, -m is required
+\end{verbatim}}
+}
+
+The firmware can be loaded manually like\\
+\SRFile{fxload-sr-xxx -I SRangerFx -D /proc/bus/usb/002/003},\\
+but please figure out the correct device path in your case instead 
+of ``/proc/bus/usb/002/003'' and use the appropriate
+\SRFile{fxload-sr-ppc} or \SRFile{fxload-sr-i386}.
+
+Unpack (bunzip2) it and place it into \SRFile{/usr/local/sbin} or  \SRFile{/usr/local/bin}. Also make sure it is execuatble.
+
+For automating this procedure after plugging in the USB cable of the
+\SR -STD the Linux hotplug mechanism can be used, here is how to set
+it up. I'm sorry, but it's to be done manually. So first make sure you
+have the hotplug stuff installed and working.
+
+\subsubsection{For 2.4.x systems:}
+Second, get the script \SRFile{getdevpath} from here:
+\SRWebLinkText{sourceforge.net/project/showfiles.php?group_id=70065}{SF filearea, get getdevpath.bz2}
+
+\subsubsection{For 2.6.x systems:}
+Use the script \SRFile{SRanger/scripte/fxfirm.sh} to do the firmware load. Make sure the \SRFile{fxload-386} is in you path, i.e. put it in \SRFile{/usr/local/sbin}, make sure it is executable.
+ 
+The \SRFile{fxfirm.sh} script locates the current usb bus path and runs the fxload-sr-i386.
+ 
+This is what is does, the grep/awk/\dots construct figures out the bus parameters, i.e. where is it currently plugged into:
+
+{\small\begin{verbatim}
+#!/bin/sh 
+fxload-sr-i386 -I SRangerFx -D /proc/bus/usb/`cat /proc/bus/usb/devices 
+         | grep "T:\|P:" 
+         | grep -B1 0a59 | tac | tail -n1 | awk -F "=" '{print $2 $7}' 
+         | awk '{ printf "%03d/%03d",$1,$3 }'` 
+\end{verbatim}
+}
+
+\SRNote{If \SRFile{/proc/bus/usb/...}\ dose not exist, the usbdevfs may be at \SRFile{/dev/bus/usb/...}, please verify and adapt if needed.}
+
+\subsubsection{For debian 2.4.x and some newer systems}
+
+Then create the following script (or use the \SRFile{fxfirm.sh} script
+from above (rename it!), sorry, this depens on your distribution and
+used hot-plug subsystem, etc.).
+
+\SRFile{\bf /etc/hotplug/usb/sranger\_script}:
+
+{\small
+\begin{verbatim}
+#!/bin/sh
+# sranger_script: do not forget to replace the
+#                 -xxx below by -ppc or -i386 below!
+
+SR_DEV=$(/usr/local/sbin/getdevpath -va59 -p100)
+
+/usr/local/sbin/fxload-sr-xxx -I SRangerFx -D $SR_DEV
+\end{verbatim}
+}
+
+
+and table file (note: do not break the line at ``$\backslash$`` and do
+not put the ``$\backslash$`` in the line!).
+
+\SRFile{\bf /etc/hotplug/usb.usermap}:
+
+{\small
+\begin{verbatim}
+sranger_script       0x0003 0x0a59 0x0100 0x0001 0x0000 0x0000 \
+                      0x00 0x00 0x00 0x00 0x00 0x00 0x00000000
+\end{verbatim}
+}
+
+If the file \SRFile{usb.usermap} exists and contains any entries, just
+add this line shown above!
+
+\subsection{Troubleshooting}
+Just in case something did not work as expected, do not worry, figure
+out the trouble by checking messages in your system log file. The
+kernel module places some messages and notifications into the system
+log file (\SRFile{/var/log/messages}). Before you start, make sure the
+kernel USB subsystem is working. Then start with no module loaded and
+no sranger USB connection.\footnote{BTW: The \SR\ could be connected,
+  but try this order first.}
+
+\begin{enumerate}
+\item monitor messages in a separate xterm via \SRExec{tail -f
+    /var/log/messages} to see what happens at each step
+\item load module \SRExec{insmod usb-sranger.o} (there should be a message in messages)
+\item connect SRanger via USB cable and power it on (order does not matter) (this
+   should show some messages also)
+\item now try \SRExec{loadusb -m} (in mem debug mode for testing)
+\end{enumerate}
+
+See appendix \ref{app:sr-msgs} for sample messages.
+
+
+
+\section{Module description}
+\label{sec:module:description}
+
+The Linux \SR\ module source is in
+\SRFile{SRanger/modules/usb-sranger.c}. SRanger ``IO-Control''
+definitions are defined in
+\SRFile{SRanger/modules/sranger\_ioctl.h}.
+
+The module provides basic access to the DSP board(s) via the standard
+UNIX device file system mechanism. It supports up to
+16\footnote{Multiple board support not yet tested. -- Please tell us
+  if you can test it!} \SR\ devices plugged in at once (only limited
+by ``\#define MAX\_DEVICES 16'' in \SRFile{usb-sranger.c}), starting
+with Minor 200 (set by ``\#define USB\_SRANGER\_MINOR\_BASE 200'' in
+\SRFile{usb-sranger.c}).
+
+The following standard file operations are implemented\footnote{Some
+  arguments (like ``struct inode *inode'') are not described, because
+  they are only used internally and not of interest from users point
+  of view.  Refer to a good Unix/Linux kernel documentation. All
+  file operations are well defined for Unix/Linux and only the SRanger
+  specific meanings are described here.}:
+
+\begin{description}
+\item[open] Open the device. Multiple openings are allowed and handled
+  correctly in an multitasking environment. Each requested operation
+  is blocking the device for all other operations (they are waiting),
+  possibly requested by other tasks, until finished. This allows
+  using the memory debugger (loadusb -m) simultaneous to other DSP using
+  tasks or even multiple active file handles within on application to
+  avoid frequent repositioning of the read/write address or DSP
+  memory space via lseek.
+
+\SRBeginDsc
+\SRDef{static int sranger\_open (struct inode *inode, struct file *file)}
+\SRArgBegin{file}{Path to device (e.g. \SRFile{/dev/sranger0})}
+\SRReturnBegin{int}{file handle id, a negative return value indicates an error code.}
+\SRErrorBeginTabSet{-ENODEVX}{x}
+\SRDscItem{-ENODEV}{Device not found, no free minor}
+\SRDscItem{-ENOMEM}{Memory allocation error}
+\SREndDsc
+
+\SRManHint{open}
+
+\SRExample{gint sranger = open (``/dev/sranger0'', O\_RDWR);}
+\SRExampff{if (sranger $<$ 0) printf(``Error !'');}
+% ----------------------------------------
+
+\item[llseek] This system call positions the start address and selects
+  the DSP memory space via the orig parameter for all following read
+  and write operations on the given file handle and selects the DSP
+  memory space via the orig parameter.
+
+\SRBeginDsc
+\SRDef{static loff\_t sranger\_llseek(struct file *file, loff\_t offset, int orig)}
+\SRArgBeginTabSet{offsetX}{x}
+\SRDscItem{file}{File handle}
+\SRDscItem{offset}{address in DSP memory space}
+\SRDscItem{orig}{select one of the DSP memoryspaces, defined as:}
+\SRConstBeginTabSet{SRANGER\_SEEK\_DATAX\_SPACE}{x}
+\SRDscItem{SRANGER\_SEEK\_DATA\_SPACE}{DSP data address space}
+\SRDscItem{SRANGER\_SEEK\_PROG\_SPACE}{DSP program address space}
+\SRDscItem{SRANGER\_SEEK\_IO\_SPACE}{DSP IO address space}
+\SRReturnBegin{loff\_t}{new address}
+\SRErrorBeginTabSet{-ENODEVX}{x}
+\SRDscItem{-ENODEV}{Device not found or unplugged}
+\SRDscItem{-ENOLINK}{Device link invalid}
+\SRDscItem{-EINVAL}{Address (offset) invalid}
+\SREndDsc
+
+\SRNote{The upper address limit (offset) is not checked, but is limited to 0xffff.}
+\SRManHint{lseek}
+
+\SRExample{lseek (sranger, 0x4000, SRANGER\_SEEK\_DATA\_SPACE);}
+% ----------------------------------------
+
+\item[read] Read data from DSP memory, starting at the address and
+  memory space set by llseek. The read method uses the SR-kernel for
+  data transfer, and therefore needs, the SR-kernel running. HPI data
+  transfer is only possible via the {\bf ioctl} method.
+
+\SRBeginDsc
+\SRDef{static ssize\_t sranger\_read (struct file *file, char *buffer, size\_t count, loff\_t *ppos)}
+\SRArgBeginTabSet{buffer}{x}
+\SRDscItem{file}{File handle}
+\SRDscItem{buffer}{Pointer to buffer to accept data}
+\SRDscItem{count}{Number of bytes to transfer.}
+\SRReturnBegin{ssize\_t}{read count, a negative return value indicates an error code.}
+\SRErrorBeginTabSet{-ENODEVX}{x}
+\SRDscItem{-ENODEV}{Device not found or unplugged}
+\SRDscItem{-EFAULT}{Error while copying data to user space}
+\SREndDsc
+
+\SRNote{The size of the transfered block ``count'' is in bytes and not in words and must be even!}
+\SRNote{The maximum transfer block size is 0x8000 bytes}
+\SRNote{The user is responsible for correct endianess handling,
+  especially on i386! On PPC systems the DSP and host are both
+  big-endian.}
+\SRManHint{read}
+
+\SRExample{short data[10];}
+\SRExampff{read (sranger, data, sizeof (data));}
+% ----------------------------------------
+
+\item[write] Write data to DSP memory, starting at the address and
+  memory space set by llseek. The write method uses the SR-kernel for
+  data transfer, and therefore needs, the SR-kernel running. HPI data
+  transfer is only possible via the {\bf ioctl} method.
+
+\SRBeginDsc
+\SRDef{static ssize\_t sranger\_write (struct file *file, const char *buffer, size\_t count, loff\_t *ppos)}
+\SRArgBeginTabSet{buffer}{x}
+\SRDscItem{file}{File handle}
+\SRDscItem{buffer}{Pointer to buffer to accept data}
+\SRDscItem{count}{Number of bytes to transfer}
+\SRReturnBegin{ssize\_t}{write count, a negative return value indicates an error code.}
+\SRErrorBeginTabSet{-ENODEVX}{x}
+\SRDscItem{-ENODEV}{Device not found or unplugged}
+\SRDscItem{-EFAULT}{Error while copying data to user space}
+\SREndDsc
+
+\SRNote{The size of the transfered block ``count'' is in bytes and not in words and must be even!}
+\SRNote{The maximum transfer block size is 0x8000 bytes}
+\SRNote{The user is responsible for correct endianess handling,
+  especially on i386! On PPC systems the DSP and host are both
+  big-endian.}
+\SRManHint{write}
+
+\SRExample{short data[10];}
+\SRExampff{write (sranger, data, sizeof (data));}
+% ----------------------------------------
+
+
+\item[ioctl] System call used to perform special ``IO-controls''.
+  Usually not needed by user-applications. It is used in ``loadusb''
+  to reset the DSP and to upload the DSP kernel via HPI or for memory
+  debugging.
+
+\SRBeginDsc
+\SRDef{static int sranger\_ioctl (struct inode *inode, struct file *file, unsigned int cmd, unsigned long arg)}
+\SRArgBeginTabSet{cmdx}{x}
+\SRDscItem{file}{File handle}
+\SRDscItem{cmd}{Command Id, see ``SRANGER\_IOCTL\_\dots'' list below}
+\SRDscItem{arg}{Value/Pointer for command.}
+\SRConstBeginTabSet{SRANGER\_IOCTL\_HPI\_CONTROL\_OUTREQUEST}{x}
+\SRDscItem{SRANGER\_IOCTL\_VENDOR}{request USB vendor Id}
+\SRDscItemfff{Return value: Vendor Id}
+\SRDscItem{SRANGER\_IOCTL\_PRODUCT}{request USB product Id}
+\SRDscItemfff{Return value: Product Id}
+\SRDscItem{SRANGER\_IOCTL\_ASSERT\_DSP\_RESET}{activate DSP reset line}
+\SRDscItem{SRANGER\_IOCTL\_RELEASE\_DSP\_RESET}{release DSP reset line}
+\SRDscItem{SRANGER\_IOCTL\_INTERRUPT\_DSP\_FROM\_HPI}{interrupt DSP from HPI}
+\SRDscItem{SRANGER\_IOCTL\_W\_LEDS}{set SRanger multi color LED}
+\SRDscItemfff{arg: LED color: 0: off, 1: red, 2: green, 3: orange }
+\SRDscItem{SRANGER\_IOCTL\_HPI\_MOVE\_OUTREQUEST}{HPI data move out request,}
+\SRDscItemff{host to DSP}
+\pushtabs
+\SRDscItemfff{arg: \= pointer to args struct:\\
+\>\>struct\= $\{$\\
+\>\>      \>unsigned short lengthxxxxx; \= xx \kill
+\>\>      \>unsigned short index;  \=// word address\\
+\>\>      \>unsigned short length; \>// length in bytes, even!\\
+\>\>      \>void *buffer;          \>// pointer to buffer\\
+\>\> $\}$ args;
+}
+\poptabs
+\SRDscItem{SRANGER\_IOCTL\_HPI\_MOVE\_INREQUEST}{HPI data move in request,}
+\SRDscItemff{DSP to host}
+\pushtabs
+\SRDscItemfff{arg: \= pointer to args struct:\\
+\>\>struct\= $\{$\\
+\>\>      \>unsigned short lengthxxxxx; \= xx \kill
+\>\>      \>unsigned short index;  \=// word address\\
+\>\>      \>unsigned short length; \>// length in bytes, even!\\
+\>\>      \>void *buffer;          \>// pointer to buffer\\
+\>\> $\}$ args;
+}
+\poptabs
+\SRDscItem{SRANGER\_IOCTL\_HPI\_CONTROL\_OUTREQUEST}{HPI control out request}
+\SRDscItemfff{arg: pointer to args struct}
+\SRDscItem{SRANGER\_IOCTL\_HPI\_CONTROL\_INREQUEST}{HPI control in request}
+\SRDscItemfff{arg: pointer to args struct}
+\SRDscItem{SRANGER\_IOCTL\_KERNEL\_EXEC}{DSP kernel exec request}
+\SRDscItemfff{arg: kernel execute address}
+\SRDscItem{SRANGER\_IOCTL\_KERNEL\_TIMEOUT}{set USB HPI timeout}
+\SRReturnBeginTabSet{int}{-ENODEVX}
+\SRDscItemf{result of request, depending on command}
+\SRDscItem{NULL}{OK, no error}
+\SRErrorBeginTabSet{-ENODEVX}{x}
+\SRDscItem{-ENODEV}{Device not found or unplugged}
+\SRDscItem{-EIO}{IO Error}
+\SRDscItem{-ENOTTY}{did not understand this ioctl call}
+\SREndDsc
+
+\SRManHint{ioctl}
+
+\SRExamples{ vendorid = ioctl(sranger, SRANGER\_IOCTL\_VENDOR, (unsigned long)\&vendor);}
+\SRExampff{ ioctl(sranger, SRANGER\_IOCTL\_W\_LEDS, 1); // LED red}
+\SRExampff{ ioctl(sranger, SRANGER\_IOCTL\_W\_LEDS, 2); // LED green}
+
+\SRHint{More samples how to use iotcl, read, write and seek can be
+  found in the source code of \SRFile{SRanger/loadusb/loadusb.c}.
+  Especially look at the function ``void mini\_mem\_debugger()''.}
+
+\SRHint{All requests are similar to the original SRanger hardware documentation!}
+
+% ----------------------------------------
+
+\item[release] Close device.
+\SRBeginDsc
+\SRDef{static int sranger\_release (struct inode *inode, struct file *file)}
+\SRArgBegin{file}{File handle}
+\SREndDsc
+
+\SRManHint{close}
+
+\SRExample{close (sranger);}
+
+% ----------------------------------------
+
+\end{description}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "sranger-main"
+%%% End: 
+

@@ -1,0 +1,46 @@
+
+%%%% PDF fähige Version by PZ -- compile with pdflatex or latex !!
+\newif\ifpdf
+\ifx\pdfoutput\undefined
+\pdffalse % we are not running PDFLaTeX
+\else
+\pdfoutput=1 % we are running PDFLaTeX
+\pdftrue
+\fi
+
+\ifpdf
+\usepackage[backref,
+    colorlinks=true,
+    hyperindex=true,
+    linkcolor=red,
+    citecolor=blue,
+    filecolor=magenta,
+    menucolor=red,
+    pagecolor=red,
+    urlcolor=blue,
+    pdfhighlight = /I
+% /I, How link buttons behave when selected; /I is for
+%     inverse (the default); the other possibilities are
+%     /N (no efect), /O (outline), and /P (inset
+%     highlighting).
+]{hyperref}
+\pdfinfo{
+ /Title    (Titel: GXSM Manual)
+ /Creator  (A. Klust, P. Zahl)
+ /Producer (pdfTeX, Version 3.14159-0.12r, LaTeX2e <1998/06/01>, PZ)
+ /Author   (Dipl.-Phys. Andreas Klust, Dipl.-Phys. Percy Zahl)
+ /CreationDate (D:200001041010)
+ /ModDate  (D:200001041010)
+ /Subject  (GXSM Manual and Hacker Info)
+ /Keywords (pdfTeX XSM GXSM AFM STM SPALEED SARSL SSIOD Gnome)
+ /UseThumbs (yes)
+}
+\fi
+
+\ifpdf
+\usepackage[pdftex]{graphicx}
+\pdfcompresslevel=9
+\else
+\usepackage{graphicx}
+\fi
+

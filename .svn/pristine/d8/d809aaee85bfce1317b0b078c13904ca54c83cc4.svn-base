@@ -1,0 +1,257 @@
+%/* Signal Ranger USB linux driver Documentation
+% * 
+% * Copyright (C) 2003 Percy Zahl
+% *
+% * Authors: Percy Zahl <zahl@users.sf.net>
+% * WWW Home: http://sranger.sf.net
+% *
+% * This program is free software; you can redistribute it and/or modify
+% * it under the terms of the GNU General Public License as published by
+% * the Free Software Foundation; either version 2 of the License, or
+% * (at your option) any later version.
+% *
+% * This program is distributed in the hope that it will be useful,
+% * but WITHOUT ANY WARRANTY; without even the implied warranty of
+% * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% * GNU General Public License for more details.
+% *
+% * You should have received a copy of the GNU General Public License
+% * along with this program; if not, write to the Free Software
+% * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
+% */
+
+\chapter{Example user program}
+\label{ch:example}
+
+This example demonstrates how to move data in between the DSP and host
+PC. The ``DSP kernel data mode'' is used. This will reduce the needed
+system calls to open, lseek, read, write and close.
+
+Actually the user is not limited to C, any language which includes the
+mentioned basic system calls can be used. The second example is
+written in Python.
+
+\section{C program}
+
+This demo C program is part of the SRanger CVS module:
+\SRFile{SRanger/demos/demo1.c}
+
+Compile it manually using \SRExec{gcc demo1.c -o demo1}. You should
+have run the \SRFile{autogen.sh} script before, because this generates
+the \SRFile{config.h}. The only reason for including \SRFile{config.h}
+is the definition if {\bf WORDS\_BIGENDIAN}. This is used to figure
+out if a correction of the byte order is needed or not. The function
+``swapshort()'' is used for that.
+
+{\small\begin{verbatim}
+/*
+ * DSP tools for Linux -- demo program
+ *
+ * Compile with: "gcc demo1.c -o demo1"
+ *
+ * Copyright (C) 2003 Percy Zahl
+ *
+ * Authors: Percy Zahl <zahl@users.sf.net>
+ * WWW Home: http://sranger.sf.net
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include "../config.h"
+
+/* 
+ * #include "../modules/sranger_ioctl.h"
+ */
+
+/* define yourself or include from ../modules/sranger_ioctl.h */
+#define SRANGER_SEEK_DATA_SPACE  1
+#define SRANGER_SEEK_PROG_SPACE  2
+#define SRANGER_SEEK_IO_SPACE    3
+
+/* Define to 1 if your processor stores words with the most significant byte
+   first (like Motorola and SPARC, unlike Intel and VAX). */
+
+#ifndef WORDS_BIGENDIAN
+# define WORDS_BIGENDIAN 0
+#endif
+
+/* swap short */
+void swapshort(short *addr)
+{
+        unsigned short temp1,temp2;
+
+        temp1 = temp2 = *addr;
+        *addr = ((temp2 & 0xFF) << 8) | ((temp1 >> 8) & 0xFF);
+}
+
+/* open SRanger device and return file handle */
+int open_sr (){
+        int sranger;
+        sranger = open ("/dev/sranger0", O_RDWR);
+        if (sranger < 0){
+                fprintf (stderr,
+                         "Error: Cannot connect to sranger.\n"
+                         "Please plugin SR / load module.\n");
+                exit(1);
+        }
+        return sranger;
+}
+
+int main (int argc, char *argv[]){
+        int i, ret;
+        short data[20];
+        int sranger;
+
+        if (WORDS_BIGENDIAN)
+                printf ("Your host CPU is BIG ENDIAN (Motorola: PPC, Sparc).\n");
+        else
+                printf ("Your host CPU is LITTLE ENDIAN (Intel: i386, Vax).\n");
+        
+        sranger = open_sr ();
+
+        /* set address to 0x1500, DSP data space */
+        ret = lseek (sranger, 0x1500, SRANGER_SEEK_DATA_SPACE);
+        printf ("lseek: 0x%04x\n", ret);
+
+        /* create some new data */
+        for (i=0; i<20; ++i) 
+                data[i] = i*i;
+
+        if (!WORDS_BIGENDIAN)
+                for (i=0; i<20; ++i) 
+                        swapshort (&data[i]);
+
+        /* write data, 20 words */
+        ret = write (sranger, data, sizeof (data)); 
+        printf ("write: %d bytes\n", ret);
+
+        /* read data, 20 words -- still at address 0x1500 */
+        ret = read (sranger, data, sizeof (data)); 
+        printf ("read: %d bytes\n", ret);
+
+        if (!WORDS_BIGENDIAN)
+                for (i=0; i<20; ++i) 
+                        swapshort (&data[i]);
+
+        for (i=0; i<20; ++i)
+                printf ("data[%3d] = %6d\n", i, data[i]);
+        
+        /* close sranger connection */
+        ret = close (sranger);
+        printf ("close: %d\n", ret);
+
+        return 0;
+}
+\end{verbatim}}
+
+
+\newpage
+\section{Python program}
+The same program implemented in Python (tested with Python 2.1.3). 
+This demo Python program is part of the SRanger CVS module:
+\SRFile{SRanger/demos/demo1.py}
+
+\SRNote{Please note the different behavior of read and write here, the
+  current seek position is moved with the number of bytes read or
+  written.}
+
+\SRNote{Endianess correction is performed automatically by Python,
+  using the pack/unpack string functions and the format ``$>$h''. Please
+  refer to the \SRWebLinkText{http://www.python.org/doc/}{Python
+    documentation}.}
+
+{\small\begin{verbatim}
+#!/usr/bin/env python
+
+## * Python demo program
+## * 
+## * Copyright (C) 2003 Percy Zahl
+## *
+## * Author: Percy Zahl <zahl@users.sf.net>
+## * WWW Home: http://sranger.sf.net
+## *
+## * This program is free software; you can redistribute it and/or modify
+## * it under the terms of the GNU General Public License as published by
+## * the Free Software Foundation; either version 2 of the License, or
+## * (at your option) any later version.
+## *
+## * This program is distributed in the hope that it will be useful,
+## * but WITHOUT ANY WARRANTY; without even the implied warranty of
+## * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+## * GNU General Public License for more details.
+## *
+## * You should have received a copy of the GNU General Public License
+## * along with this program; if not, write to the Free Software
+## * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
+
+import struct
+import array
+
+SRANGER_SEEK_DATA_SPACE = 1
+SRANGER_SEEK_PROG_SPACE = 2
+SRANGER_SEEK_IO_SPACE   = 3
+
+def square(x): return x*x
+
+def main():
+    print ("Demo1: Python talks with Signal Ranger")
+    # Data Format: short, automatic conversion system to BIG ENDIAN
+    fmt    = ">hhhhhhhhhhhhhhhhhhhh"
+    device = "/dev/sranger0"
+
+    # create data
+    data = map(square, range(0, 20))
+    print ("Created Data      :", data)
+
+    # open SRanger
+    sr = open (device, "wb")
+    sr.seek (0x1500, SRANGER_SEEK_DATA_SPACE)
+
+    print ("writing...")
+    # convert data to bin and write
+    for value in data:
+        sr.write (struct.pack (">h", value))
+    sr.close ()
+
+    sr = open (device, "rb")
+    sr.seek (0x1500, SRANGER_SEEK_DATA_SPACE)
+
+    print ("reading...")
+    # read data and unpack from bin format
+    dspdata = struct.unpack (fmt, sr.read (struct.calcsize (fmt)))
+    sr.close ()
+
+    print ("Data read from DSP:", dspdata)
+    
+    print ("Byby.")
+
+# ----- program start -----
+main()
+
+# ----- end of python program -----
+\end{verbatim}}
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "sranger-main"
+%%% End: 

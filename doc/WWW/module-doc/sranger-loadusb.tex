@@ -1,0 +1,374 @@
+%/* Signal Ranger USB linux driver Documentation
+% * 
+% * Copyright (C) 2003 Percy Zahl
+% *
+% * Authors: Percy Zahl <zahl@users.sf.net>
+% * WWW Home: http://sranger.sf.net
+% *
+% * This program is free software; you can redistribute it and/or modify
+% * it under the terms of the GNU General Public License as published by
+% * the Free Software Foundation; either version 2 of the License, or
+% * (at your option) any later version.
+% *
+% * This program is distributed in the hope that it will be useful,
+% * but WITHOUT ANY WARRANTY; without even the implied warranty of
+% * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% * GNU General Public License for more details.
+% *
+% * You should have received a copy of the GNU General Public License
+% * along with this program; if not, write to the Free Software
+% * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
+% */
+
+\chapter{The \SR\ Linux DSP COFF loader and memory debugger }
+
+\label{ch:module}
+
+\section{Description}\
+\label{sec:loadusb:description}
+
+The program ``loadusb'' in \SRFile{SRanger/loadusb} is the Linux
+version of the ``Mini-Debugger'' which comes with the \SR. It did not
+offer a GUI but it works as command line utility in a text terminal
+(xterm) based user interface to explore the DSP memory and allows some
+additional actions like memory dumping to screen or file, memory read,
+write, move, test, set or clear.
+
+Refer to the end of this chapter for release notes for newer versions
+(\SRFile{SRanger/loadusb, SRanger/loadusb64, SRanger/loadusb-mk2}).
+
+In addition it has a special fast refreshing ``memory watch'' mode,
+which can be customized by editing some code.
+
+
+Command line options, list this help via \SRExec{loadusb --help}:
+
+{\small\begin{verbatim}
+pzahl@charon:~/SRanger/loadusb$ ./loadusb --help
+COFF Loader/Terminal Emulator for Signal Ranger SP2/USB
+ Version 0.01 by P.Zahl
+======================================================================
+loadusb -[dqvVbclEsrmLth] file.out (COFF2)
+ default action: COFF2 load and exec at symbol address _c_int00
+Device Options:
+ -d: path to device (default:/dev/sranger0)
+COFF load/dump options:
+ -x: load only, no reset, no SRkernel, no exec
+ -b: clear_bss
+ -q: quite, -v: verbose, -V: more verbose
+ -c: Dump, -C C Dump (dump only, no load)
+Debug/Testing Options:
+ -s: simulate only, no real load or reset
+ -r: reset DSP and load SRkernel, exit
+ -e address: Exec DSP prog at address, exit
+ -m: run SRanger memory debugger, no load
+ -L #no:  Set SRanger LED (#no: off=0, red=1, green=2, orange=3)
+ -t: run terminal emulator/watch process after loading,
+     may be used with -s to avoid loading [no terminal, but watch mode]
+ -w watchfile: use watchfile              [not yet available]
+ -h: this help, exit
+ 
+\end{verbatim}}
+
+
+
+\section{Memory debugger mode}
+The memory debugger mode is entered via \SRExec{loadusb -m}. Using
+this option no reset and not loading is performed. This allows to
+debug any running DSP program, even in parallel using multiple
+instances of the loadusb program itself!
+
+\subsection{Debugger command line interface}
+The loadusb ``Mini SRanger Debugger mode'' is a command line tool and
+accepts a small set of single letter commands. The command 'h' for
+help lists all. After successful debugger start a prompt
+'HPI:PROG:[1500]:0040 $>$ ' is presented. It is preceded by a four
+element vector, separated by ':':
+
+The first element, here 'HPI', represents the current data transfer
+mode used. It can be switched to the 'Kernel' mode using the command
+``m:K'' and back via ``m:H'.
+
+The second element, here 'PROG', represents the current DSP memory
+space. It can be switched in between 'PROG' (Program memory space) via
+``s:p'', 'DATA' (Data memory space) via ``s:d'' and 'IO' (IO space)
+via ``s:i''.
+
+The third element, here '[1500]', represents the current (word)
+address in hexadecimal notation. It can be changed via ``a,address'',
+address is interpreted as hexadecimal word address. Enter ``a,1000''
+to set the address to 0x1000.
+
+The last element, here '0040', represents the current data buffer
+length (words) in hexadecimal. Change the length via ``l,100'' for
+example.
+
+To read DSP data just type ``r'', this will start reading length words
+at the current address from the DSP into the debuggers buffer. Type
+``d'' to display the buffers content. The command ``w'' will write the
+currently stored data of the debuggers buffer into the DSP memory.
+Note, the buffer can be read at any valid address set by ``a,address''
+and written later anywhere else (moved!) by changing the address after
+the read command was issued!
+
+The buffer can be cleared ``c'' or set to any value ``c,13'' or set to
+a repeating value range ``c,10,20''.
+
+There are some more commands for you to figure out -- ''a,1000,1100''
+--, enjoy!
+
+\SRHint{The command syntax is not case sensitive, a ',' can be used
+  instead of ':'. ``m,k'' is equivalent to ``m:K''! }
+
+\SRNote{The command ``t'' (memory test) is temporary destructive, so
+  do not overwrite vital words!}
+
+Here is a sample session:
+
+{\small\begin{verbatim}
+pzahl@charon:~/SRanger/loadusb$ ./loadusb -m 
+COFF Loader/Terminal Emulator for Signal Ranger SP2/USB
+ Version 0.01 by P.Zahl
+======================================================================
+Product: 0x0a59
+Product: 0x0103
+--> B.Paillard, Signal Ranger SP2 -- OK.
+
+--- Welcome to the Mini SRanger Debugger, enter 'h' for help ---
+
+HPI:PROG:[1500]:0040 > h
+*** Mini SRanger Debugger Help ***
+---
+Syntax        : mode:space:[address]:length > cmd[:arg1[:arg2]];
+r             : read length words into buffer from SR address
+w             : write length words from buffer to SR address
+w,0xXXXX      : write (hex) word to SR address
+w,XXXX        : write (dec) word to SR address
+c[:XX[:YY]]   : clear [set buffer to XX [...YY modulo]]
+f:w:file      : write buffer dump to file
+f:r:file      : read buffer dump from file
+f:y:file      : write words as data table [i y ys] to file
+d             : dump length words starting of buffer
+a:XXXX[:YYYY] : address (hex) [range]
+l:XXXX        : length (hex)
+m:[H|K]       : mode H:HPI,K:Kernel
+s:[P|D|I]     : address spaces are Prog,Data,IO
+b:adr         : branch to address (Kernel Exec)
+o:file        : load COFF file
+t             : run memtest at address/length
+0/1/2/3       : Set LED off/red/green/orange
+x             : reset SRanger and load SRkernel
+q             : quit
+---
+Avoid writing to if not for some special reason:
+0x80...:vectors, 0x100-0x2ff:kernel, 0x1000-0x1022:mbox
+---
+HPI:PROG:[1500]:0040 > m,k
+Kernel:PROG:[1500]:0040 > s,d
+Kernel:DATA:[1500]:0040 > a,500 
+Kernel:DATA:[0500]:0040 > l,20
+Kernel:DATA:[0500]:0020 > r
+lseek: 500
+read: 40
+Kernel:DATA:[0500]:0020 > d
+0500: 00 02 29 f8 03 15 4f f8 03 84 10 f8 03 0f f6 b9   ..)...O.........
+0508: 00 f8 03 91 f0 30 07 ff 88 11 f4 95 f4 95 30 e1   .....0........0.
+0510: 18 00 f7 b9 57 f8 03 84 29 f8 03 16 4f f8 03 84   ....W...)...O...
+0518: 10 f8 03 10 f6 b9 00 f8 03 91 f0 30 07 ff 88 11   ...........0....
+Kernel:DATA:[0500]:0020 > c
+Clearing/setting/filling buffer...
+Kernel:DATA:[0500]:0020 > d
+0500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0508: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0510: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0518: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+Kernel:DATA:[0500]:0020 > c,11   
+Clearing/setting/filling buffer...
+Kernel:DATA:[0500]:0020 > d
+0500: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11   ................
+0508: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11   ................
+0510: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11   ................
+0518: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11   ................
+Kernel:DATA:[0500]:0020 > c,10,20
+Clearing/setting/filling buffer...
+Kernel:DATA:[0500]:0020 > d
+0500: 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f   ................
+0508: 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f   ................
+0510: 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f   ................
+0518: 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f   ................
+Kernel:DATA:[0500]:0020 > r
+lseek: 500
+read: 40
+Kernel:DATA:[0500]:0020 > d
+0500: 00 02 29 f8 03 15 4f f8 03 84 10 f8 03 0f f6 b9   ..)...O.........
+0508: 00 f8 03 91 f0 30 07 ff 88 11 f4 95 f4 95 30 e1   .....0........0.
+0510: 18 00 f7 b9 57 f8 03 84 29 f8 03 16 4f f8 03 84   ....W...)...O...
+0518: 10 f8 03 10 f6 b9 00 f8 03 91 f0 30 07 ff 88 11   ...........0....
+Kernel:DATA:[0500]:0020 > c,10,20
+Clearing/setting/filling buffer...
+Kernel:DATA:[0500]:0020 > w
+lseek: 500
+write: 40
+Kernel:DATA:[0500]:0020 > c
+Clearing/setting/filling buffer...
+Kernel:DATA:[0500]:0020 > d
+0500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0508: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0510: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0518: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+Kernel:DATA:[0500]:0020 > r
+lseek: 500
+read: 40
+Kernel:DATA:[0500]:0020 > d
+0500: 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f   ................
+0508: 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f   ................
+0510: 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f   ................
+0518: 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f   ................
+Kernel:DATA:[0500]:0020 > q
+byby.
+
+\end{verbatim}}
+
+
+
+\section{Loading and starting a DSP program}
+This is the main purpose and default action of the loadusb program. It
+issues a DSP reset, then loads the DSP kernel and waits until the
+kernel is up and running (LED turns green). Then the user program (the
+COFF2 executable with extension ``.out'', specified at command line) is
+downloaded section by section and verified at each step. Finally the
+address of the ``C Entry-point'' symbol ``\_c\_int00'' is looked up and
+a DSP-Kernel-Exec at this address is performed to start the user DSP
+program.
+
+The loadusb program needs a DSP kernel (\SRFile{kernel.out}) file in
+the current working directory. This kernel -- whatever it is -- is
+loaded after reset.
+
+\SRHint{This way a different than the default \SRFile{SRkernel.out}
+  can be downloaded first, i.e. the Flash-boot kernel
+  \SRFile{SRKernel\_FB.out} can be copied/symlinked to the file with
+  the name \SRFile{kernel.out} -- this allows to reboot from Flash
+  via ``loadusb -r''.}
+
+Here is a sample session:
+
+{\small\begin{verbatim}
+pzahl@charon:~/SRanger/loadusb$ ./loadusb  ../TiCC-project-files
+/DolbyThx/Debug/FB_thx.out 
+
+COFF Loader/Terminal Emulator for Signal Ranger SP2/USB
+ Version 0.01 by P.Zahl
+======================================================================
+Product: 0x0a59
+Product: 0x0103
+--> B.Paillard, Signal Ranger SP2 -- OK.
+
+Resetting Signal Ranger loading SRkernel
+SRkernel is up and running - LED green
+Downloading 00f0bytes
+Downloading 0ff8bytes
+Downloading 05dabytes
+Downloading 0548bytes
+Downloading 0144bytes
+Downloading 0020bytes
+C Entrypoint _c_int00: 0x0e8d
+Kernel Exec at address 0x0e8d
+Branch initiated.
+
+\end{verbatim}}
+
+
+
+\section{Load, start and watch}
+
+Sample session:
+
+{\small\begin{verbatim}
+
+pzahl@charon:~/SRanger/loadusb$ ./loadusb -t  ../TiCC-project-files
+/FB_spmcontrol/Debug/FB_spmcontrol.out
+
+COFF Loader/Terminal Emulator for Signal Ranger SP2/USB
+ Version 0.01 by P.Zahl
+======================================================================
+Product: 0x0a59
+Product: 0x0103
+--> B.Paillard, Signal Ranger SP2 -- OK.
+
+Resetting Signal Ranger loading SRkernel
+SRkernel is up and running - LED green
+Downloading 00f0bytes
+Downloading 0642bytes
+Downloading 04f4bytes
+Downloading 0470bytes
+Downloading 0342bytes
+Downloading 01a2bytes
+Downloading 00a8bytes
+Downloading 000ebytes
+Downloading 07e2bytes
+Downloading 048ebytes
+Downloading 02bebytes
+Downloading 0034bytes
+C Entrypoint _c_int00: 0x26f0
+Kernel Exec at address 0x26f0
+Branch initiated.
+
+---- sceenshot of quickly updating data view ----
+
+ Running Terminal Emulator in DSP Memory Watch Mode.
+
+ MagVerDatID:  FFFFEE01 0015 2003 0513 1001
+      State.:  0000 0000 001F 001D 0000 04A3 0000 07D0 0000 0032 0000 012A 10C9
+      AIC-in:       1      3      2      4      2     -9      0      0
+     AIC-out:       0      0      0      0      0  32766  26212      0
+   AIC-regGn:   26624  18432  10240   2048  26624  18602  10240   2218      1     
+                                               -1      0      2      2     -7
+        Fifo:       0      0      0      0   2048      1      1      2      3      4
+     PrbFifo:       0      0      0      0   2048      1     10     20     30     40
+    Feedback:     327    327      0  -6136 -17998 -11862 -32768      0  32767
+     Probe-S:       0      0      0      0
+   Probe-NIF:       0      0      0      0      0      0
+    Probe-DF:        262144       262144       262144       262144       262144       262144
+    Probe-NX:       0      0      1      0
+    Probe-AC:       0      0      0      0      0
+    Probe-ST:       0      0      0      0      0      0    
+
+
+
+
+
+
+ SignalRanger TermEmu/Watch v1.1 (C) PZ *              Thu May 15 13:51:40 2003
+
+
+\end{verbatim}}
+
+\SRNote{Have a look at the end of the loadusb.c source file to find
+  out how to customize the data shown!}
+\SRNote{A Flash write/program option is not yet available. Are you a
+  volunteer?}
+
+
+\section{Release Notes}
+
+\SRNote{The original DSP code loader and mini memory debugger
+  \SRFile(loadusb) found in \SRFile{SRanger/loadusb} works only on
+    32bit systems and got obsoleted by now. Use the newer loadusb64
+    version for all 32- and 64-bit systems.}
+
+  \SRNote{In \SRFile{SRanger/loadusb64} the 64-bit compatible and
+    upgraded version of the original loadusb is located. Same binary
+    name. You should now only use this version, as it work on all 32-
+    and 64-bit systems.}
+
+  \SRNote{In \SRFile{SRanger/loadusb-mk2}) the next generation loader
+    for the SignalRanger-MK2 only, 32- and 64-bit host system
+    compatible.}
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "sranger-main"
+%%% End: 
+

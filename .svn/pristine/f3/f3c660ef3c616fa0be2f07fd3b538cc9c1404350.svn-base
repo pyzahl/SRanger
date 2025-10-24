@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+
+# Uncomment this to turn on verbose mode.
+export DH_VERBOSE=1
+export DH_ALWAYS_EXCLUDE=.svn:sranger-modules-mk23-0.0.1/.svn
+
+NAME=sranger-modules-mk23
+DEB_NAME=sranger-modules-mk23-dkms
+VERSION=$(shell dpkg-parsechangelog |grep ^Version:|cut -d ' ' -f 2)
+
+%:
+	dh $@ --with dkms
+
+
+override_dh_dkms:
+	dh_dkms -V $(VERSION)
+
+override_dh_install: 
+	dh_install Makefile src/* usr/src/$(NAME)-$(VERSION)
+	$(MAKE) DESTDIR=$(CURDIR)/debian/$(DEB_NAME) NAME=$(NAME) VERSION=$(VERSION) install

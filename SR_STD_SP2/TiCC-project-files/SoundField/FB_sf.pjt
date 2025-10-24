@@ -1,0 +1,41 @@
+; Code Composer Project File, Version 2.0 (do not modify or remove this line)
+
+[Project Settings]
+ProjectName="FB_Demo_DSP"
+ProjectDir="\\Charon\pzahl\SRanger\TiCC-project-files\SoundField\"
+ProjectType=Executable
+CPUFamily=TMS320C54XX
+Tool="Compiler"
+Tool="DspBiosBuilder"
+Tool="Linker"
+Config="Debug"
+Config="Release"
+
+[Source Files]
+Source="..\..\c5400\cgtools\lib\rts.lib"
+Source="..\DSP-Lib\54xdsp.lib"
+Source="AICDriver.lib"
+Source="dataprocess.c"
+Source="FB_sf.c"
+Source="filter.asm"
+Source="vectors.asm"
+Source="FB_sf.rcp"
+
+["Compiler" Settings: "Debug"]
+Options=-g -q -as -fr"D:\tmp" -i"D:\tieval21\c5400\dsplib\include" -d"_DEBUG" -aw
+
+["Compiler" Settings: "Release"]
+Options=-q -o2 -fr"\\Charon\pzahl\SRanger\TiCC-project-files\SoundField\Release"
+
+["DspBiosBuilder" Settings: "Debug"]
+Options=-v54
+
+["DspBiosBuilder" Settings: "Release"]
+Options=-v54
+
+["Linker" Settings: "Debug"]
+Options=-x -o".\Debug\FB_sf.out" -q
+
+["Linker" Settings: "Release"]
+Options=-x -o".\Release\FB_Demo_DSP.out" -q
+

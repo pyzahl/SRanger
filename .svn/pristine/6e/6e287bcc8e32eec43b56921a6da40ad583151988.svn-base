@@ -1,0 +1,7 @@
+PACKAGE_NAME="sranger-modules-std"
+PACKAGE_VERSION="#MODULE_VERSION#"
+BUILT_MODULE_NAME="usb-sranger"
+MAKE="KVERSION=$kernelver make"
+CLEAN="KVERSION=$kernelver make clean"
+DEST_MODULE_LOCATION="/extra/"
+AUTOINSTALL=yes

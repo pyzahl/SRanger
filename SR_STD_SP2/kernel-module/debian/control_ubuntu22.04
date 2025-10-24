@@ -1,0 +1,22 @@
+Source: sranger-modules-std-dkms
+Section: science
+Priority: extra
+Maintainer: Thorsten Wagner <stm@users.sf.net>
+Build-Depends: 	debhelper (>= 13), 
+		dkms
+Standards-Version: 3.9.7
+Homepage: http://sranger.sf.net
+Vcs-Svn: svn://svn.code.sf.net/p/sranger/svn/trunk
+Vcs-Browser: http://sourceforge.net/p/sranger/svn/HEAD/tree/trunk
+
+Package: sranger-modules-std-dkms
+Architecture: all
+Depends: 	${misc:Depends}, 
+		dkms
+Suggests: gxsm4
+Replaces: modules
+Description: kernel module for SR-STD/SP2.
+ This package provides the usb-sranger kernel modules. The kernel 
+ modul will provide a driver for the SignalRanger STD/SP2 boards
+ from softdb (www.softdb.com)
+

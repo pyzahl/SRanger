@@ -1,0 +1,82 @@
+Manual "Signal Ranger SP2 and STD" kernel module 2.6.x build & installation HOWTO
+=================================================================================
+
+For Debian or other systems with full kernel source or kernel headers
+installed you need to build the usb-sranger.ko kernel module here.
+
+Debian instructions: 
+
+Get you box up and running with Debian Testing, grab the most recent kernel
+packages and matching kernel headers (note I added the udev to make sure it
+is up-to-date for 2.6.15 kernels) and have a gcc-4.0 installed (need to be
+the same as used for the kernel build): 
+ 
+$$ sudo apt-get install udev initramfs-tools linux-image-2.6.15-1.686 
+ 
+$$ sudo apt-get install linux-headers-2.6.15-1-686 
+
+
+** This in place you even do not any longer need to compile any kernel yourself, just run: 
+ 
+$$ ~/SRanger/modules-2.6.x$ make -C /usr/src/linux-headers-2.6.15-1-686 SUBDIRS=$PWD modules 
+
+make: Entering directory /usr/src/linux-headers-2.6.15-1-686' 
+CC [M] /home/pzahl/SRanger/modules-2.6.x/usb-sranger.o 
+Building modules, stage 2. 
+MODPOST 
+CC /home/pzahl/SRanger/modules-2.6.x/usb-sranger.mod.o 
+LD [M] /home/pzahl/SRanger/modules-2.6.x/usb-sranger.ko 
+make: Leaving directory /usr/src/linux-headers-2.6.15-1-686' 
+ 
+  
+** and install 
+   
+$$ ~/SRanger/modules-2.6.x$ sudo make -C /usr/src/linux-headers-2.6.15-1-686 SUBDIRS=$PWD modules_install 
+
+make: Entering directory /usr/src/linux-headers-2.6.15-1-686' 
+INSTALL /home/pzahl/SRanger/modules-2.6.x/usb-sranger.ko 
+make: Leaving directory /usr/src/linux-headers-2.6.15-1-686' 
+ 
+  
+** insert it: 
+    
+     
+$$ ~/SRanger/modules-2.6.x$ sudo insmod usb-sranger.ko  
+      
+** run "dmesg" and see at the end: 
+       
+$$ dmesg
+
+	usbcore: registered new driver sranger 
+	/home/pzahl/SRanger/modules-2.6.x/usb-sranger.c: USB SignalRanger STD/SP2 Driver v0.41 20051004 
+
+*********** END Debian example *************
+
+
+*** Generic Instructions ***
+
+To build you need to run this from command line "$$", replace the kernel source
+paths below to match your version! And make sure you are using the same gcc
+(i.e. gcc-4.0, or such) as used for kernel compilation!:
+
+$$ make -C /usr/src/linux-2.6.12 SUBDIRS=$PWD modules
+
+To install it:
+
+$$ make -C /usr/src/linux-2.6.12 SUBDIRS=$PWD modules_install
+
+To load it:
+
+$$ insmod usb-sranger.ko
+
+
+
+** Notes **
+
+For some reason on some systems you may need to fix permission after loading, the device will
+occurr automatically after insmod! Also check kernel messages "dmesg" in
+case of troubles.
+
+$$ chmod a+rw /dev/sranger0
+ 
+Enjoy.

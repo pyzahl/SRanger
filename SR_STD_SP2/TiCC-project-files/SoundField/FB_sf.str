@@ -1,0 +1,433 @@
+<?xml version="1.0"?>
+<!-- Used by the FB_sf recipe. Created on April 14, 2003. -->
+
+
+<strategy
+   version="6"
+   host="windows"
+   name="FB_sf"
+   full_path="\\\\Charon\\pzahl\\SRanger\\TiCC-project-files\\SoundField\\FB_sf.str"
+   comment="Used by the FB_sf recipe. Created on April 14, 2003."
+   dont_expand_iterators="1"
+   saves_since_reduce="1"
+>
+
+   <!-- CHANGE  vectors  OF  vectors.obj\.vectors  TO  TRUE -->
+   <instr
+      dont_undo="1"
+      op="48"
+      s0="All Input Files\\FB_sf\\vectors.obj\\.vectors"
+      u1="1"
+   />
+
+   <!-- CHANGE  entry  OF  rts.lib\boot.obj\.text\_c_int00  TO  TRUE -->
+   <instr
+      dont_undo="1"
+      op="1d"
+      s0="All Input Files\\FB_sf\\rts.lib\\boot.obj\\.text\\_c_int00"
+      u1="1"
+   />
+
+   <!-- NEW  child output file  OF  Output Files  WITH  full_path=.\Debug\FB_sf.out  HOLDING  map SignalRanger -->
+   <instr
+      op="27"
+      s0="Output Files"
+      s1=".\\Debug\\FB_sf.out"
+      s2="Memory Maps\\SignalRanger"
+      u3="88a510"
+   />
+
+   <!-- CHANGE  make map file  OF  Output Files\FB_sf.out  TO  TRUE -->
+   <instr
+      op="3b"
+      s0="Output Files\\FB_sf.out"
+      u1="1"
+   />
+
+   <!-- CHANGE  alloc_kind  OF  run_view\program_memory\DARAM1  TO  struct -->
+   <instr
+      op="23"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      u1="a"
+   />
+
+   <!-- CHANGE  auto initialization  OF  SignalRanger  TO  ROM_auto_init -->
+   <instr
+      op="4a"
+      s0="Memory Maps\\SignalRanger"
+      u1="1"
+   />
+
+   <!-- CHANGE  stack  size OF  SignalRanger  TO  0100h -->
+   <instr
+      op="4c"
+      s0="Memory Maps\\SignalRanger"
+      s1="stack"
+      u3="100"
+   />
+
+   <!-- CHANGE  heap  size OF  SignalRanger  TO  0100h -->
+   <instr
+      op="4d"
+      s0="Memory Maps\\SignalRanger"
+      s1="heap"
+      u3="100"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\vectors  WITH  name=.vectors, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\vectors"
+      s1=".vectors"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  vectors.obj\.vectors  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\vectors\.vectors  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\vectors.obj\\.vectors"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\vectors\\.vectors"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.bss:2, data_kind=variables  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".bss:2"
+      u2="4"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  dataprocess.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.bss:2  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\dataprocess.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.bss:2"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.text, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".text"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  AICDriver.lib\aicdriver.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\AICDriver.lib\\aicdriver.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.text:2, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".text:2"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  dataprocess.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text:2  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\dataprocess.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text:2"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.text:6, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".text:6"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  FB_sf.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text:6  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\FB_sf.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text:6"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.text:5, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".text:5"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  rts.lib\exit.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text:5  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\rts.lib\\exit.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text:5"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.text:4, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".text:4"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  rts.lib\boot.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text:4  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\rts.lib\\boot.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text:4"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.text:7, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".text:7"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.text:3, data_kind=code  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".text:3"
+      u2="1"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  rts.lib\_lock.obj\.text  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.text:3  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\rts.lib\\_lock.obj\\.text"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.text:3"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- MOVE  .cinit  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM  AT  end -->
+   <instr
+      op="2"
+      s0="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed\\.cinit"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.bss, data_kind=variables  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".bss"
+      u2="4"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  AICDriver.lib\aicdriver.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.bss  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\AICDriver.lib\\aicdriver.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.bss"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.bss:4, data_kind=variables  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".bss:4"
+      u2="4"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  rts.lib\exit.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.bss:4  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\rts.lib\\exit.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.bss:4"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=dmabuf, data_kind=constants  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1="dmabuf"
+      u2="2"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  AICDriver.lib\aicdriver.obj\dmabuf  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\dmabuf  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\AICDriver.lib\\aicdriver.obj\\dmabuf"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\dmabuf"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM  WITH  name=.bss:3, data_kind=variables  AT  end -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM"
+      s1=".bss:3"
+      u2="4"
+      u3="8"
+      u5="2"
+   />
+
+   <!-- MOVE  rts.lib\_lock.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM\.bss:3  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\rts.lib\\_lock.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM\\.bss:3"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM1  WITH  name=.bss, data_kind=variables  AT  beginning -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s1=".bss"
+      u2="4"
+      u3="8"
+      u5="1"
+   />
+
+   <!-- MOVE  FB_sf.obj\.bss  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM1\.bss  AT  end -->
+   <instr
+      op="2"
+      s0="All Input Files\\FB_sf\\FB_sf.obj\\.bss"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.bss"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="2"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM1  WITH  name=right_delayline, data_kind=variables  AFTER  run_view\program_memory\DARAM1\.bss -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s1="right_delayline"
+      u2="4"
+      u3="8"
+      u5="1"
+      s6="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.bss"
+   />
+
+   <!-- ALIGN  run address of run_view\program_memory\DARAM1\right_delayline  TO  an address with 10 0's in the LSBs -->
+   <instr
+      op="2f"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\right_delayline"
+      u2="3ff"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM1  WITH  name=left_delayline, data_kind=variables  AFTER  run_view\program_memory\DARAM1\right_delayline -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s1="left_delayline"
+      u2="4"
+      u3="8"
+      u5="1"
+      s6="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\right_delayline"
+   />
+
+   <!-- ALIGN  run address of run_view\program_memory\DARAM1\left_delayline  TO  an address with 10 0's in the LSBs -->
+   <instr
+      op="2f"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\left_delayline"
+      u2="3ff"
+   />
+
+   <!-- MOVE  .stack  FROM  run_view\Not Yet Placed  TO  run_view\program_memory\DARAM1  AFTER  run_view\program_memory\DARAM1\left_delayline -->
+   <instr
+      op="2"
+      s0="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed\\.stack"
+      s1="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s2="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u3="1"
+      s4="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\left_delayline"
+   />
+
+   <!-- CHANGE  max_size  OF  run_view\program_memory\DARAM1\.stack  TO  0100h -->
+   <instr
+      force_allocate="1"
+      op="18"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.stack"
+      u1="100"
+   />
+
+   <!-- ALIGN  run address of run_view\program_memory\DARAM1\.stack  TO  absolute address ==  03e00h -->
+   <instr
+      force_allocate="1"
+      op="2f"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\.stack"
+      u1="3e00"
+      u2="ffffffff"
+   />
+
+   <!-- NEW  child output section  OF  run_view\program_memory\DARAM1  WITH  name=left_delayline_right_delayline, data_kind=variables -->
+   <instr
+      op="22"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1"
+      s1="left_delayline_right_delayline"
+      u2="4"
+      u3="8"
+   />
+
+   <!-- MOVE  children of run_view\Not Yet Placed  WITH  kind=any section, data_kind=variables  TO  run_view\program_memory\DARAM1\left_delayline_right_delayline -->
+   <instr
+      follower="1"
+      op="9"
+      s0="Memory Maps\\SignalRanger\\run_view\\program_memory\\DARAM1\\left_delayline_right_delayline"
+      s1="Memory Maps\\SignalRanger\\run_view\\Not Yet Placed"
+      u2="4"
+      u3="40208014"
+      u4="1"
+      s5="TEMPLATE"
+      u8="40014"
+      u17="0"
+   />
+
+   <!-- END  FB_sf -->
+   <instr
+      op="0"
+   />
+</strategy>
