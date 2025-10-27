@@ -4,7 +4,12 @@ for Gnome X Scanning Microscopy (GXSM) and anything else real time.
 
 This is a generic USB driver/kernel module for the Signal Ranger class from SoftdB:
 
+<img width="1465" height="533" alt="image" src="https://github.com/user-attachments/assets/39a665cb-5c10-450e-bebd-75a1440d9682" />
+
+
 https://www.softdb.com/instruments/scanning-probe-microscopy/
+
+
 
 It supports the original SignalRanger "SR1" and particularry the SignalRanger Mark 2 and Mark 3 (MK2 and MK3),
 which are fully supported by SPM specific DSP software provided via the Gxsm project.
