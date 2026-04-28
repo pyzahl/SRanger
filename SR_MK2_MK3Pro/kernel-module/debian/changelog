@@ -1,3 +1,9 @@
+sranger-modules-mk23-dkms (0.0.39-0ubuntu8) resolute; urgency=medium
+
+  * first release for Ubuntu26.04LTS with kernel 7.0.0-14-generic 
+
+ -- Thorsten Wagner <stm@users.sf.net>  Tue, 28 Apr 2026 09:29:31 +0200
+
 sranger-modules-mk23-dkms (0.0.39-0ubuntu7) noble; urgency=medium
 
   * removed automatic creation of initrd from dkms.conf 

@@ -1,3 +1,9 @@
+sranger-modules-std-dkms (0.0.50-0ubuntu9) resolute; urgency=medium
+
+  * first release on Ubuntu26.04LTS with kernel 7.0.0-14-generic  
+
+ -- Thorsten Wagner <stm@users.sf.net>  Tue, 28 Apr 2026 09:31:34 +0200
+
 sranger-modules-std-dkms (0.0.50-0ubuntu8) noble; urgency=medium
 
   * removed automatic generation of initrd from dkms.conf
